@@ -11,7 +11,7 @@ The inpainting models, their training scripts, and the two evaluation scripts.
 `feeder1004` is `v1003super` with the supernode attention removed — the ablation.
 Its header records the md5 of the file it was copied from and the three lines
 that differ. The main article reports only the attention arm against the U-Net
-and does not mention this ablation. The supplementary notes mention it once, for
+and does not mention this ablation. The repository notes (`docs/repository_notes.tex`) mention it once, for
 the auxiliary 16,807-node substrate ("a single run with the attention blocks
 removed performed about the same"); see *Results* below.
 
@@ -66,7 +66,7 @@ substrate and needs nothing extra.
 
 **Which substrate the paper reports.** The main article's three-seed inpainting
 comparison is on this 8,000-node substrate; the `graph_degmatch_parent_supernode`
-results are the auxiliary experiment described in the supplementary notes. The
+results are the auxiliary experiment described in the repository notes. The
 defaults in this directory stay on `graph_degmatch_parent_supernode.npz` for
 continuity with the earlier runs, so reproducing the paper's numbers means
 passing `--graph graph_8k_parent_supernode.npz` as above.
@@ -83,7 +83,7 @@ Rebuild it there if you want to check.
 It is the DEFAULT, not the substrate the article reports. It was marked
 "REPORTED" here until 2026-09-25, which predated the article being reorganised
 around the 8,000-node construction; the 16,807-node results are the auxiliary
-experiment the supplementary notes mark exploratory. The default stays here for
+experiment the repository notes mark exploratory. The default stays here for
 continuity with the earlier runs — see the section above for how to build and use
 the 8k substrate.
 
@@ -215,7 +215,7 @@ in `benchmark_8k/` (`indist_graph_s{0,1,2}.json`, `traindist_unet_s{0,1,2}_ep*.j
 results are in `benchmark_8k/fid/`. The ± is the sample standard deviation over the
 three seeds (ddof = 1).
 
-## Results — the 16,807-node substrate (auxiliary, supplementary notes)
+## Results — the 16,807-node substrate (auxiliary, repository notes)
 
 All on the final parent, seed 0, checkpoint chosen by the rule above, scored by
 `eval_benchmark_v2.py` on the reporting half of the validation split. Mean over
@@ -249,13 +249,13 @@ behaviour. The training band's floor at 0.09 starves the 0-10% bucket
 (827 → 240, reached only by overshoot). Averaged over the four middle buckets,
 which both bands populate properly, L1 agrees to within 0.01; bucket by bucket
 the difference reaches 0.014. On this auxiliary substrate the
-supplementary notes report the benchmark band as primary and the training band as
+repository notes report the benchmark band first and the training band as
 a robustness check. The main article's 8k comparison above uses the training
 band only.
 
 **Seeds.** The attention arm on this substrate has three seeds
 (`ckpt_v1003super_degmatch`, `_s1`, `_s2`). The no-attention arm has one run
-(`ckpt_feeder1004_degmatch`), as the supplementary notes say. There is no
+(`ckpt_feeder1004_degmatch`), as the repository notes say. There is no
 no-attention run on the 8k substrate. (Until 2026-10-06 this paragraph said all
 three seeds of both arms had been trained on both substrates; the checkpoint
 directories do not support that.) Seed spread on this benchmark is ~0.003 in L1,

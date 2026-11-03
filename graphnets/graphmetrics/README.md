@@ -68,8 +68,8 @@ parent gets the colour-respecting null, as the paper's fine parents do.
 > **In one line:** since 2026-11-02 every rich-club count in the main article, the
 > supplementary material and `docs/repository_notes.tex` is the audit's own
 > `n_k_significant` (all tested thresholds, no minimum club size), printed with its
-> `longest_consecutive_run`. Before that the supplementary notes printed floored
-> counts from `richclub_other_graphs.py`.
+> `longest_consecutive_run`. Before that the earlier supplementary drafts and the
+> repository notes printed floored counts from `richclub_other_graphs.py`.
 
 | graph | significant thresholds | longest run | file |
 |---|---|---|---|

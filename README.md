@@ -14,7 +14,12 @@ extended audits and model specifications are in:
 
 - **[`docs/repository_notes.tex`](docs/repository_notes.tex)** — *Repository
   notes for "Chromatically Constrained Tensor Graphs: Concurrency and Connectome
-  Topology"*. Figures it uses are in `docs/figures/`.
+  Topology"*. Figures it uses are in `docs/figures/`. These repository notes are
+  not the journal's Supplementary Material, which is shorter (proofs, the
+  inpainting protocol, the local construction, the 8,000-node analyses). The
+  notes also keep the exploratory relocation pipeline and the auxiliary
+  16,807-node experiments, and every number they share with the article matches
+  it.
 
 To build the PDF:
 
@@ -54,7 +59,7 @@ graphdynamics/                  the inpainting models
 `local/` prune-repair construction and the `bilateral/` 8,000-node seed-encoded
 construction. The `finalgraph/` relocation pipeline is retained as an optional
 refinement, for the case where fibre-bundle multiplicity is targeted explicitly;
-the supplementary notes head those sections "Exploratory; not part of the main
+the repository notes head those sections "Exploratory; not part of the main
 article's reported results". This README described `finalgraph/` as "THE PAPER'S
 GRAPH" and omitted `bilateral/`, `ablation/` and `expressiveness/` entirely until
 2026-09-25, having been written before the article was reorganised.

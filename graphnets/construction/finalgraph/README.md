@@ -2,7 +2,7 @@
 
 Takes the global parent and produces a 16,807-node chromatic substrate and the
 1,015-node quotient derived from it. This is the optional fibre-bundle
-refinement: the supplementary notes head these sections "Exploratory; not part
+refinement: the repository notes (`docs/repository_notes.tex`) head these sections "Exploratory; not part
 of the main article's reported results". The main article reports the
 `../bilateral/` and `../local/` constructions.
 
@@ -24,7 +24,7 @@ graph_degmatch.npz            1,015  /  71,098     <-- FINAL QUOTIENT
 degmatch_w.npy                bundle weight per quotient edge
 ```
 
-`audits/` holds the nine-criterion audits the supplementary notes quote: the
+`audits/` holds the nine-criterion audits the repository notes quote: the
 final quotient (`audit_degmatch_quotient_1000.json`) and the original
 integrated parent, 16,807 / 337,983 (`original_parent_audit_1000.json`).
 
