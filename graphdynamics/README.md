@@ -210,7 +210,10 @@ main article's comparison.
 
 Pooled FID: 9.84 ± 0.07 (graph) against 11.53 ± 0.19 (U-Net), from
 `eval_fid_2026-08-31.py`. The per-sample JSONs these were re-aggregated from are
-listed in the main article's data index; they are not shipped here.
+in `benchmark_8k/` (`indist_graph_s{0,1,2}.json`, `traindist_unet_s{0,1,2}_ep*.json`,
+6,000 records each; the mean over `per_sample` gives the table), and the FID
+results are in `benchmark_8k/fid/`. The ± is the standard deviation over the three
+seeds (ddof = 0).
 
 ## Results — the 16,807-node substrate (auxiliary, supplementary notes)
 
