@@ -17,6 +17,13 @@ checkout, `git status` afterwards is the reproduction check: a file it does not
 list is byte-identical to the shipped one. Under a numpy other than 2.3, `r1`,
 `r2` and `three_coarsenings` can differ in the last digit of some floats.
 
+Runtimes on 28 cores: `sampler_diagnostic.py` 2 s; `hub_seed_sweep.py` under
+1 min; `export_paper_louvain.py` and `export_bc.py` 1-2 min;
+`connector_hub_count.py` about 3 min; `three_coarsenings.py` about 4.5 min;
+`chromatic_matched_control.py`, `chromatic_null_controls.py`, `r1_*` and `r2_*`
+longer than 5 min each. Their output is printed in blocks, so add `-u`
+(`python3 -u script.py > log`) to watch a log fill as it runs.
+
 > **CORRECTED 2026-10-06 — read sections 5 and 6 before 3 and 4.** Sections 3
 > and 4 were written before commit b04671b found a sampler truncation bug that
 > corrupted every arm with candidates to spare: 100% of the closure edges in the
@@ -50,7 +57,7 @@ evaluations per configuration, seed 42 throughout.  The community count is
 monotone in gamma only on average — 7.7442 gives 1,015 while 7.7390 and 7.7364
 give 1,019 and 1,003 — so the best evaluation *seen* is taken, not the last.
 
-    python louvain_family_sweep.py --evals 18 --out sweep
+    python3 louvain_family_sweep.py --evals 18 --out sweep
 
 Results: `sweep.csv`, `sweep.json`, `sweep.log`.
 
@@ -125,7 +132,7 @@ The relaxed arm's step-3 alpha is bisected down to 25.6641, giving a parent of
 the relaxed arm's parent edges are monochromatic.  Both parents are then
 coarsened both ways.
 
-    python chromatic_matched_control.py
+    python3 chromatic_matched_control.py
 
 Results: `chromatic_matched_control.json`.
 
@@ -204,7 +211,7 @@ arm's parent size of 477,584 edges:
 | `permuted` | same rule against a random permutation of the colour array (class sizes 2400/2400/3200 preserved) | 0.6612 |
 | `off` | none | 1.0000 |
 
-    python chromatic_null_controls.py
+    python3 chromatic_null_controls.py
 
 Results: `chromatic_null_controls.json`.
 
@@ -311,9 +318,9 @@ the must-differ rule on a random relabelling of the colours (class sizes
 2400/2400/3200 kept), plus extra random rejection so that its accept rate
 matches chromatic's.
 
-    python sampler_diagnostic.py         # -> sampler_diagnostic.json
-    python r1_permuted_rate_matched.py   # -> r1_permuted_rate_matched.json
-    python r2_truncation_fix.py          # -> r2_truncation_fix.json
+    python3 sampler_diagnostic.py        # -> sampler_diagnostic.json
+    python3 r1_permuted_rate_matched.py  # -> r1_permuted_rate_matched.json
+    python3 r2_truncation_fix.py         # -> r2_truncation_fix.json
 
 All four arms parent-matched at ~477,600 edges, repaired sampler:
 
@@ -408,11 +415,11 @@ To rerun section 6, build A first (Step 1 of the top README writes
 `../construction/bilateral/graphs/cnew_coarse.npz`, which `hub_seed_sweep.py`
 reads), then:
 
-    python three_coarsenings.py        # -> three_coarsenings.json
-    python export_bc.py                # -> graphs/quot_B_pure_louvain.npz, graphs/quot_C_merge_own_proportions.npz
-    python export_paper_louvain.py     # -> graphs/quot_P_paper_louvain_perblock.npz
-    python connector_hub_count.py      # -> connector_hub_count.json
-    python hub_seed_sweep.py           # -> hub_seed_sweep.json
+    python3 three_coarsenings.py       # -> three_coarsenings.json
+    python3 export_bc.py               # -> graphs/quot_B_pure_louvain.npz, graphs/quot_C_merge_own_proportions.npz
+    python3 export_paper_louvain.py    # -> graphs/quot_P_paper_louvain_perblock.npz
+    python3 connector_hub_count.py     # -> connector_hub_count.json
+    python3 hub_seed_sweep.py          # -> hub_seed_sweep.json
 
 The B, C and P audits are the standard audit command (top README, Part 2) with
 `--n-null 100 --n-null-rc 1000 --seed 42` on the three files in `graphs/`.

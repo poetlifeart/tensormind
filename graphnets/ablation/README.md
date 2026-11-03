@@ -357,6 +357,8 @@ for s in 99 1 2 3 4; do
 done                                                  # or the grep below finds nothing
 wait
 grep -A11 "EVIDENCE SCORECARD" ../ablation/my_audit_quot_seed*.log
+# Quick check that it runs: one seed with --n-null 2 --n-null-rc 4 takes about 9 min.
+# With so few nulls the p-values cannot fall below 0.05, so several criteria print FAIL.
 ```
 
 The build prints:
@@ -389,6 +391,10 @@ not launch one casually.
 | `results_stage_ablation.json` | the 8-corner (f1,f2,f3) cube x 5 seeds, seed-stage quota at its default 60. Shows the scaffold comparison is not parent-matchable: relaxing the seed stage adds ~30,752 edges by construction |
 | `results_stage_ablation_capped.json` | the same cube with `--seed-quota 6`, capping the seed stage at the number of closures the seed legally admits, so every comparison is parent-matched. Five seeds |
 | `results_stage_ablation_capped20.json` | the capped cube at twenty seeds, 160 runs. **This is the one to read** |
+| `seed_swap.py` | the same growth and coarsening from the block-free 7-vertex seed (the main paper's Discussion: modularity about 0.20, no bilateral split). Pass the schedule explicitly; the default `--alpha 3 4 4 4 3.5` is infeasible (a 2.97M-edge parent). The four reported schedules, about 90 s each: `python3 seed_swap.py --alpha 0 0 0 0 3.5 --out quot_seed7.npz --json my_stats_shipped.json`, then `--alpha 0 0.1 0 0 3.5`, `--alpha 0 0 0.1 0 3.5` and `--alpha 0.1 0.1 0.1 0.1 3.5` |
+| `seed_swap_schedules/` | the four schedules' recorded results (`stats_*.json`: Q 0.2047 / 0.1965 / 0.2097 / 0.1993, four communities each) and their six-test scores |
+| `seed_swap_closure_schedule.py` | which five-step schedules can reach the 8k parent's mean degree; takes no arguments and writes `seed_swap_closure_schedule.json` here |
+| `aggregate_sweep.py` | prints the chromatic-ablation table from a sweep JSON: `python3 aggregate_sweep.py results_chromatic_ablation_shuffled.json` |
 | `results_chromatic_ablation.json` | the same sweep before the sampler fix in `close_relaxed` (candidates are now permuted before the quota truncation). Kept as a record; not used by the paper. `--out` no longer defaults to this path, and the script refuses to overwrite an existing output without `--force` |
 | `audit_quot_seed{99,1,2,3,4}.json` | nine-criterion audits of the five seed quotients, all 9/9; the graphs are not shipped (rebuild with `build_seed_quotients.py`; seed 99's is the deposited quotient) |
 

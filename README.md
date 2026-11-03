@@ -8,7 +8,7 @@ repository is the Budapest reference connectome, used for comparison.
 
 ## Supporting material
 
-The paper has no separate Supporting Information file; it points here instead.
+The article's own Supplementary Material is a separate, shorter file.
 The full construction procedures, parameter accounting, null-model definitions,
 extended audits and model specifications are in:
 
@@ -42,7 +42,7 @@ graphnets/                      build the graphs and measure them
     global/                     the integrated parent, and the earlier
                                   quotient/lift path
     finalgraph/                 parent -> degree-matched quotient. The optional
-                                  fibre-bundle refinement; the supplementary
+                                  fibre-bundle refinement; the repository
                                   notes mark it exploratory
   graphmetrics/                 seven metric scripts
   ablation/                     does the chromatic constraint do anything?
@@ -75,6 +75,7 @@ pip install numpy scipy networkx==3.5 matplotlib
 pip install pandas scikit-learn   # NMI/ARI and Budapest comparison lines in bilateral/
 pip install python-louvain        # finalgraph/step4_degree_match.py (imported as `community`)
 pip install pynauty        # needed only for orbit entropy in run_complexity.py
+pip install igraph leidenalg      # coarsening_sweep/louvain_family_sweep.py only (Leiden arms)
 ```
 
 Install `python-louvain` under exactly that name. The script imports it as
@@ -98,7 +99,7 @@ needs nothing from the other steps. Start here if that is what you want.
 
 ```bash
 cd graphnets/construction/bilateral
-python3 construct.py             # build and verify parent + quotient  (~3 min)
+python3 construct.py             # build and verify parent + quotient  (~30 s)
 python3 export_graphs.py         # write graphs/ -- needed by everything downstream
 ```
 
@@ -181,6 +182,10 @@ to rerun it, but this is where it came from.
 python3 graphnets/construction/global/quotient/save_v146_npz.py
 python3 graphnets/construction/global/quotient/lift/invert146_feeder.py
 ```
+
+`invert146_feeder.py` saves the lift in about a minute, then runs a 100-null
+audit of the 16,807-node lift, which takes hours; stop it after the `Saved ...`
+lines if you need only the graph.
 - `quotient/graph_v14.npz` — 1,015 / 70,538 (pre-swap)
 - `quotient/graph_v146_6500.npz` — 1,015 / 70,538 (post-swap)
 - `quotient/lift/graph_brain_mild_v146_feeder.npz` — 16,807 / 344,483 (feeder lift)
@@ -279,6 +284,10 @@ The audit dominates everything else.
 | 16,807-node parent | 1,000 | days |
 
 The other five metrics are minutes at 1,015 nodes.
+
+A quick check that the audit runs (`--n-null 2 --n-null-rc 2`) takes about 10-15
+minutes on the quotient; with so few nulls the p < 0.05 criteria cannot pass, so
+its verdicts are not meaningful.
 
 on CPU   Intel Core i9-9940X — 14 cores / 28 threads, 3.3 GHz (4.5 boost), 19.7 MB L3
 RAM   62 GB (33 GB available). 

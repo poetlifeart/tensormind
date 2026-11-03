@@ -21,10 +21,10 @@ in `reference/`.
 ```bash
 cd graphnets/construction/bilateral
 
-python3 construct.py                 # build and verify the parent + quotient   (~3 min)
+python3 construct.py                 # build and verify the parent + quotient   (~30 s)
 python3 export_graphs.py             # write graphs/ -- REQUIRED BEFORE THE NEXT TWO
-python3 stats.py                     # recompute every quoted number            (~4 min)
-python3 make_figures.py              # regenerate all six figures               (~8 min)
+python3 stats.py                     # recompute every quoted number            (~1 min)
+python3 make_figures.py              # regenerate all six figures               (~3 min)
 ```
 
 Nothing takes arguments to do the standard thing.
@@ -75,7 +75,9 @@ reference/                Budapest: 1,015 nodes, 70,654 edges, plus edge weights
 audits/                   the nine-criterion audits of the parent and quotient
 complexity/               the complexity battery behind the paper's complexity table,
                           quotient (constructpy_coarse_*) and Budapest (*_RERUN, census)
-extra/                    compute_extra.py and its extra_values.json: block shares,
+extra/                    compute_extra.py and its extra_values.json (to rerun, move
+                          the shipped JSON aside first; the script refuses to
+                          overwrite it): block shares,
                           effective diameter, triangles, distance profiles
 blockwise/                the alternative coarsening (see below)
 ```
@@ -228,7 +230,7 @@ python3 stats.py --section bilateral   # one
 | `community` | Louvain community counts and sizes over 20 seeds |
 | `bilateral` | block-density matrices and the hemisphere test |
 | `sixtests` | pointer to `static_tests.py`, which is slow and runs separately |
-| `audit` | reads the recorded audit JSONs in `audits/` (shipped; written by `audits/run_audits.sh`) and prints each graph's score and failed criteria |
+| `audit` | reads the shipped audit JSONs in `audits/` and prints each graph's score and failed criteria. `bash audits/run_audits.sh` reruns both audits (hours) into `audits/rerun/`, or into a folder given as its argument, so the shipped files are never overwritten and the two can be diffed |
 
 ### The seed trap
 

@@ -31,7 +31,7 @@ integrated parent, 16,807 / 337,983 (`original_parent_audit_1000.json`).
 Run them in order from this directory:
 
 ```bash
-python3 step1_match_bundles.py      # ~5 min
+python3 step1_match_bundles.py      # ~25 s
 python3 step2_symmetric_swap_lift.py
 python3 step4_degree_match.py       # ~45 s
 ```

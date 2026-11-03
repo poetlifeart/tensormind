@@ -32,5 +32,4 @@ edges; this copy omits the weakest 950, preserving the same node set, giving
 `run_controllability.py` and `richclub_other_graphs.py` as the comparison
 reference, and by `construction/local/` for its degree-distribution check.
 
-`clique_census.py` is the only metric script that reads `.gml` directly — the
-others may need an edge-list conversion depending on how they are invoked.
+All seven metric scripts read the `.gml` directly with `--graph`.

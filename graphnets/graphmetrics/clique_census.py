@@ -349,7 +349,7 @@ def load_graph(path):
 
 def main():
     parser = argparse.ArgumentParser(description="Sizemore-style clique census")
-    parser.add_argument("--graph", required=True, help="Path to .npz graph file")
+    parser.add_argument("--graph", required=True, help="Path to the graph (.npz or .gml)")
     parser.add_argument("--timeout", type=float, default=None, help="Timeout for clique enumeration (seconds)")
     parser.add_argument("--n-null", type=int, default=10, help="Number of degree-preserving nulls")
     parser.add_argument("--null-timeout", type=float, default=60, help="Timeout per null model")

@@ -1521,7 +1521,7 @@ def print_report(res: Dict[str, object]) -> None:
 def main():
     ap = argparse.ArgumentParser(description="Connectome Audit — brain-likeness topology analysis")
     ap.add_argument('--graph', required=True,
-                    help='Path to the graph to audit (.npz). No default: the graph '
+                    help='Path to the graph to audit (.npz or .gml). No default: the graph '
                          'must always be named explicitly.')
     # was: default='graph_layers.npz'  -- a stale filename that exists nowhere.
     ap.add_argument('--n-null', type=int, default=100)

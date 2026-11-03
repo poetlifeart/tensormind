@@ -243,7 +243,8 @@ def sec_sixtests():
 
 def sec_audit():
     print('\n=== NINE-CRITERION AUDIT (recorded) ===============================')
-    # These two filenames are what audits/run_audits.sh writes.  An earlier
+    # These two filenames are the shipped audits; audits/run_audits.sh writes the
+    # same names into audits/rerun/ so a rerun never overwrites them.  An earlier
     # version of this function looked for audit_constructpy_*.json, which no
     # script has ever produced, and skipped silently when they were absent -- so
     # this section printed only its footnote and nobody noticed that the parent
@@ -254,7 +255,8 @@ def sec_audit():
         p = os.path.join(HERE, 'audits', f)
         if not os.path.exists(p):
             missing.append(f)
-            print('  %-16s NO AUDIT FILE (%s); run audits/run_audits.sh'
+            print('  %-16s NO AUDIT FILE (%s); restore it with git, or run '
+                  'audits/run_audits.sh and copy it from audits/rerun/'
                   % (what, f))
             continue
         d = json.load(open(p))

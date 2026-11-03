@@ -48,11 +48,12 @@ scales, so the comparison is one of shape, not of magnitude.
 ```
                      graph weights   total params
   v1003 per-edge           806,871     74,911,834
-  v1004bundle              323,901     74,429,184
+  v1004bundle              324,221     74,429,184
 
 (v1003's graph-weight count read 806,551 here until 2026-09-25. The model prints
 806,871, which is also what the repository notes give (806,551 operator weights
-plus 320 layer-norm parameters); both totals were and
+plus 320 layer-norm parameters; v1004bundle's 324,221 is 323,901 plus the same
+320); both totals were and
 are correct.)
 ```
 
@@ -72,7 +73,9 @@ python3 -u v1004bundle/train_v1004bundle.py \
     --save-dir /path/to/ckpt_bundlemap_s0
 ```
 
-`--graph` defaults to `graph_8k_parent_supernode.npz` in this directory — the
+`--graph` defaults to `graph_8k_parent_supernode.npz` in this directory, which is
+not shipped: build it first as `../README.md` (*The 8,000-node substrate*)
+describes. It is the
 8,000-vertex parent with its 1,015-supernode assignment. The layer reads the
 three tripartite masks and the three `supernode_id_*` arrays from it; the
 bundles and their axon counts are derived at construction time.

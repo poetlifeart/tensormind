@@ -23,6 +23,7 @@ graph_brain_mild_v146_feeder_supernode.npz   16,807 nodes / 344,483 edges, 1,015
 val_test_split_v1.json                       which 1,000 validation images are the reporting half
 celebahq.py                                   dataset resolution + optional download
 celebahq_val_manifest_v1.npz                  fingerprints of the 2,000 validation images, in order
+celebahq256_sha256_v1.txt                     sha256 of each of the paper's 30,000 image files
 data_256.py                                   dataset + irregular mask generation
 eval_benchmark_v2.py                          PSNR / SSIM / LPIPS / L1 by mask coverage
 eval_fid_2026-08-31.py                        FID
@@ -36,7 +37,7 @@ listed above are the exceptions. Build the 8k one before using it:
 
 ```bash
 cd ../graphnets/construction/bilateral
-python3 export_graphs.py                  # ~3 min, deterministic, needs ~3 GB
+python3 export_graphs.py                  # ~20 s, deterministic, under 1 GB of memory
 cp graphs/cnew_parent_supernode.npz ../../../graphdynamics/graph_8k_parent_supernode.npz
 cd ../../../graphdynamics
 ```
@@ -96,10 +97,11 @@ Both resolve relative to the script, so any working directory works.
 ## The data
 
 **CelebA-HQ 256x256.** You do not have to supply it: with no `--data`, every
-script here fetches a pinned copy on first use and reuses it afterwards.
+script here rebuilds the paper's own copy on first use and reuses it afterwards.
 
 ```bash
-# nothing to do -- downloads ~3 GB to ~/.cache/tensormind/celebahq256, once
+# nothing to do -- first use downloads ~2.8 GB of source shards to ~/.cache/huggingface
+# (deletable afterwards) and writes ~0.8 GB to ~/.cache/tensormind/celebahq256-v2
 python3 v1003/train_v1003super.py --graph graph_degmatch_parent_supernode.npz --save-dir ckpt_v1003_s0 --from-scratch
 
 # or point at your own copy
@@ -111,9 +113,12 @@ export TENSORMIND_CELEBAHQ=/path/to/celebahq256
 
 # or refuse to download and fail loudly instead
 python3 v1003/train_v1003super.py --graph graph_degmatch_parent_supernode.npz --no-download --save-dir ckpt_v1003_s0 --from-scratch
+
+# or build it on its own first
+python3 celebahq.py
 ```
 
-Resolution order: `--data` → `$TENSORMIND_CELEBAHQ` → `~/.cache/tensormind/celebahq256`
+Resolution order: `--data` → `$TENSORMIND_CELEBAHQ` → `~/.cache/tensormind/celebahq256-v2`
 → download. A `--data` that does not check out is an error, never a silent
 fallback.
 
@@ -129,25 +134,41 @@ Six digits, and `validation/` restarts at `000000` — it is not a continuation 
 the train numbering. The scripts check both counts and refuse to start if either
 is wrong.
 
-### Why the download rebuilds the validation order
+### The download is the paper's copy, byte for byte
 
-The public mirror ships its own 28,000/2,000 split, and it is **not** the one the
-paper used: measured against the reference copy, the two validation sets agree on
-0.5% of positions, i.e. chance. `val_test_split_v1.json` indexes *positionally*
-into `sorted(glob('validation/*.jpg'))`, so materialising the mirror's split
-as-is would silently score a different 1,000 images and the published numbers
-would not reproduce.
+The paper's data was made from the Hugging Face dataset `mattymchen/celeba-hq`
+(1,024 × 1,024 JPEGs, a 28,000 / 2,000 train/validation split): each image
+resized to 256 × 256 with Pillow's BICUBIC filter and saved as JPEG at quality
+95, in the dataset's own order. `celebahq.py` repeats exactly that from the same
+dataset at the same commit (`1bc5dfbe`), so it writes the paper's files.
 
-`celebahq_val_manifest_v1.npz` therefore holds a re-encode-tolerant fingerprint
-of each of the paper's 2,000 validation images, in the paper's order.
-`celebahq.py` fingerprints all 30,000 mirror images and rebuilds the exact
-evaluation set. Verified end to end: all 2,000 slots match a distinct image at
-distance ≤ 19.4, against a typical distance to an unrelated face of 486 — a 25×
-margin. If any slot fails to match, the download aborts and writes nothing,
-rather than hand you a subtly different benchmark.
+`celebahq256_sha256_v1.txt` holds the sha256 of every one of the paper's 30,000
+files, and the download checks each file it writes against it. It ends with
+"all 30,000 files byte-identical to the paper's copy" and records the result in
+`SOURCE.json`. You can also check any copy yourself:
+`cd /path/to/celebahq256 && sha256sum -c /path/to/celebahq256_sha256_v1.txt`.
+On that copy the benchmark reproduces every published per-sample value exactly
+(the records are shipped in `benchmark_8k/`).
 
-Images are written through byte-for-byte from the mirror, with no re-encode, so
-there is no second generation of JPEG loss.
+JPEG encoders differ slightly between Pillow versions. If some files do not
+match, the download still completes (the images and their order are the
+paper's) but it says how many differ, and scores computed on them will differ
+slightly from the published ones. Pillow 12.1.0 reproduces the copy exactly.
+
+The dataset's validation split, in its own order, is the paper's validation set;
+`val_test_split_v1.json` picks the 1,000 reporting-half images from it by
+position. `celebahq_val_manifest_v1.npz`, a fingerprint of each of the paper's
+2,000 validation images, is an independent check of that order: a slot that does
+not match stops the download and nothing is written.
+
+**Before 2026-11-02** the download used a different mirror,
+`korexyz/celeba-hq-256x256`, with its own split, and rebuilt the paper's
+validation order by fingerprint. That gave the right images in the right order
+but as the mirror's own JPEG encodes, about 3/255 per pixel from the paper's,
+and scores on it did not reproduce the published ones (U-Net seed 0, training
+masks: L1 1.549 against 1.462, PSNR 27.82 against 28.42). Its cache was
+`~/.cache/tensormind/celebahq256`; the new path means an old copy is never used
+by mistake, and it can be deleted.
 
 ## Install
 
@@ -172,8 +193,9 @@ python3 unet/train_unetonly_rolling.py --save-dir ckpt_unet_s0   # no graph
 Add `--data /path/to/celebahq256` to any of them to use your own copy instead of
 the downloaded one.
 
-**Use a fresh `--save-dir` for every run.** `train_feeder1004.py` says so in its own
-docstring: reusing one overwrites the previous run's checkpoints.
+**Use a fresh `--save-dir` for every run.** All four trainers refuse a `--save-dir`
+that already holds checkpoints; `--resume` continues that run, and `--allow-existing`
+overrides the check.
 
 Seeds are set with `--seed`; use a matching `--save-dir`:
 

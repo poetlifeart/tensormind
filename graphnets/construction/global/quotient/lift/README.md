@@ -7,6 +7,11 @@ individual parent nodes, producing the graph the inpainting models were trained 
 |---|---|---|
 | `graph_brain_mild_v146_feeder.npz` | 16,807 | 344,483 |
 
+After saving both graph files (within about a minute), the script runs a
+100-null nine-criterion audit of the 16,807-node feeder graph and writes
+`audit_v146_feeder_100.json`; that takes hours. The graphs are complete before
+it starts, so it can be stopped there.
+
 That is the mild parent (337,983) plus the 6,500 edges the swap introduced —
 the swap added within-L1 quotient edges that no parent edge witnessed, and this
 script gives each of them a concrete parent-level realisation.
