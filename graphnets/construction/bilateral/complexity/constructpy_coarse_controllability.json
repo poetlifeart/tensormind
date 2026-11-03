@@ -1,0 +1,14 @@
+{
+  "name": "cnew_coarse.npz",
+  "n": 1015,
+  "m": 64760,
+  "density": 0.1258,
+  "avg_ctrl_mean": 1.0866,
+  "avg_ctrl_std": 0.0942,
+  "avg_ctrl_cv": 0.0866,
+  "modal_ctrl_mean": 0.9952,
+  "modal_ctrl_std": 0.0023,
+  "modal_ctrl_cv": 0.0023,
+  "corr_degree_avg_ctrl": 0.9259,
+  "corr_degree_modal_ctrl": -1.0
+}

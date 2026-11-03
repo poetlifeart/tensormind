@@ -98,7 +98,7 @@ def analyze(name, G):
     print(f'{"="*60}')
 
     A = nx.to_numpy_array(G, dtype=np.float64)
-    degrees = np.array([G.degree(i) for i in range(n)])
+    degrees = np.array([d for _, d in G.degree()])   # same order as the rows of A
 
     t0 = time.time()
     avg_ctrl, modal_ctrl = controllability(A)

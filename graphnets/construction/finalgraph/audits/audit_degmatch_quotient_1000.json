@@ -1,0 +1,361 @@
+{
+  "graph": {
+    "n_nodes": 1015,
+    "n_edges": 71098,
+    "density": 0.13816033656882462,
+    "connected": true,
+    "gcc": 1015,
+    "layers": [
+      338,
+      338,
+      339
+    ]
+  },
+  "n_null": 1000,
+  "null_model_type": "generic_degree_preserving",
+  "null_connectivity_policy": "gcc_only",
+  "n_null_disconnected": 0,
+  "degree": {
+    "min": 13.0,
+    "max": 420.0,
+    "mean": 140.0945812807882,
+    "median": 130.0,
+    "std": 69.53246341223952,
+    "cv": 0.49632514531648647,
+    "gini": 0.2772212142623647,
+    "dispersion": 34.51071000729306,
+    "p90": 232.60000000000002,
+    "p99": 326.44000000000005,
+    "max_over_mean": 2.9979746265717737,
+    "hill_tail": 5.912691455170435
+  },
+  "comparisons": {
+    "transitivity": {
+      "real": 0.4234094351052245,
+      "null_mean": 0.20769408439074197,
+      "null_std": 0.0003612752403455033,
+      "ratio": 2.038620581550363,
+      "z": 597.094200278393,
+      "p": 0.000999000999000999
+    },
+    "clustering": {
+      "real": 0.4724119592311112,
+      "null_mean": 0.21496443147874844,
+      "null_std": 0.0003272721381046485,
+      "ratio": 2.1976284912874724,
+      "z": 786.646639837215,
+      "p": 0.000999000999000999
+    },
+    "apl": {
+      "real": 1.9811467047541318,
+      "null_mean": 1.8640734077593493,
+      "null_std": 0.00013122722892439993,
+      "ratio": 1.0628050893851368,
+      "z": 892.1418058917369,
+      "p": 0.000999000999000999
+    },
+    "global_eff": {
+      "real": 0.5491980904447747,
+      "null_mean": 0.5687078775630501,
+      "null_std": 2.1871204820735128e-05,
+      "ratio": 0.965694536882668,
+      "z": -892.0307444507566,
+      "p": 0.000999000999000999
+    },
+    "local_eff": {
+      "real": 0.730430327351041,
+      "null_mean": 0.6004385476019566,
+      "null_std": 0.0004243764449433188,
+      "ratio": 1.2164947275091649,
+      "z": 306.3124292076261,
+      "p": 0.000999000999000999
+    },
+    "assortativity": {
+      "real": 0.0826223210394157,
+      "null_mean": -0.04878561031519594,
+      "null_std": 0.003158513662224848,
+      "ratio": -1.6935797360247469,
+      "z": 41.60435743122551,
+      "p": 0.000999000999000999
+    },
+    "modularity": {
+      "real": 0.49077780621279354,
+      "null_mean": 0.0613450152301193,
+      "null_std": 0.0012998187676189585,
+      "ratio": 8.000288277242621,
+      "z": 330.3789741159995,
+      "p": 0.000999000999000999
+    }
+  },
+  "sigma": 1.9181509402911903,
+  "sigma_er": 2.880151629983831,
+  "community": {
+    "Q": 0.49077780621279354,
+    "n_communities": 4,
+    "largest": 389,
+    "participation_mean": 0.2642736218895261,
+    "participation_median": 0.2518339100346021,
+    "connector_hubs": 7,
+    "kinless_hubs": 0
+  },
+  "rich_club": {
+    "available": true,
+    "n_k_significant": 285,
+    "longest_consecutive_run": 285,
+    "high_k_mean_norm": 1.1263528900160926,
+    "high_k_max_norm": 1.2738853503184713,
+    "high_k_n_tested": 231,
+    "high_k_n_significant": 128,
+    "high_k_frac_significant": 0.5541125541125541,
+    "high_k_max_pval": 0.8771228771228772,
+    "n_null_rc": 1000
+  },
+  "betweenness": {
+    "mean": 0.0009697578152503073,
+    "max": 0.023943040299888405,
+    "std": 0.0015681040700156032,
+    "max_over_mean": 24.689711104528083,
+    "n_hubs": 109
+  },
+  "eff_per_density": 3.975077826849325,
+  "propermulti": {
+    "gammas": [
+      0.5,
+      0.6,
+      0.7,
+      0.8,
+      0.9,
+      1.0,
+      1.2,
+      1.5,
+      2.0,
+      2.5,
+      3.0
+    ],
+    "mean_vi": [
+      0.13845639897132814,
+      0.1103324429302771,
+      1.1686558153949016e-17,
+      0.022750698186116435,
+      2.804773956947764e-17,
+      2.5710427938687835e-17,
+      0.0035544885911009917,
+      0.13525888576418776,
+      0.04100127371884027,
+      0.09638291670066115,
+      0.5274914501589366
+    ],
+    "std_vi": [
+      0.19478441980442446,
+      0.18262971639550118,
+      7.12743696240952e-17,
+      0.06843241744739825,
+      1.0830865002368568e-16,
+      1.0398851507218713e-16,
+      0.005883629747362996,
+      0.12306506922091251,
+      0.07680194013004203,
+      0.07114212439266983,
+      0.0886654181242723
+    ],
+    "local_minima": [
+      [
+        0.7,
+        1.1686558153949016e-17
+      ],
+      [
+        0.9,
+        2.804773956947764e-17
+      ],
+      [
+        2.0,
+        0.04100127371884027
+      ]
+    ],
+    "Q_at_minima": [
+      0.4907778062127936,
+      0.4907778062127936,
+      0.42682921674805313
+    ],
+    "n_stable_modular": 3,
+    "Q_per_gamma": {
+      "0.5": {
+        "mean": 0.6537394559743949,
+        "std": 0.003448546856200174
+      },
+      "0.6": {
+        "mean": 0.6183598571928656,
+        "std": 0.009918700359105685
+      },
+      "0.7": {
+        "mean": 0.5895893601266146,
+        "std": 1.1102230246251565e-16
+      },
+      "0.8": {
+        "mean": 0.556229814285512,
+        "std": 0.0018410298022555425
+      },
+      "0.9": {
+        "mean": 0.5237149908507337,
+        "std": 1.1102230246251565e-16
+      },
+      "1.0": {
+        "mean": 0.4907778062127936,
+        "std": 5.551115123125783e-17
+      },
+      "1.2": {
+        "mean": 0.4248299566269938,
+        "std": 0.00017491812473152487
+      },
+      "1.5": {
+        "mean": 0.3456121417454791,
+        "std": 0.0036428784584066017
+      },
+      "2.0": {
+        "mean": 0.2608302245450812,
+        "std": 0.0013361114846094319
+      },
+      "2.5": {
+        "mean": 0.18234822844041604,
+        "std": 0.0001138518034669331
+      },
+      "3.0": {
+        "mean": 0.12672632783519006,
+        "std": 0.0005661794563925031
+      }
+    },
+    "ncomm_per_gamma": {
+      "0.5": {
+        "mean": 3.8,
+        "std": 0.39999999999999997
+      },
+      "0.6": {
+        "mean": 3.85,
+        "std": 0.3570714214271425
+      },
+      "0.7": {
+        "mean": 4.0,
+        "std": 0.0
+      },
+      "0.8": {
+        "mean": 3.95,
+        "std": 0.21794494717703367
+      },
+      "0.9": {
+        "mean": 4.0,
+        "std": 0.0
+      },
+      "1.0": {
+        "mean": 4.0,
+        "std": 0.0
+      },
+      "1.2": {
+        "mean": 4.0,
+        "std": 0.0
+      },
+      "1.5": {
+        "mean": 6.45,
+        "std": 0.6689544080129827
+      },
+      "2.0": {
+        "mean": 9.5,
+        "std": 0.5916079783099616
+      },
+      "2.5": {
+        "mean": 19.0,
+        "std": 0.7745966692414834
+      },
+      "3.0": {
+        "mean": 38.5,
+        "std": 1.2449899597988732
+      }
+    },
+    "repeats": 20,
+    "seed": 42,
+    "pass": true,
+    "provenance": "2026-11-02: Q_at_minima, n_stable_modular, pass, local_minima recomputed with connectome_audit_gold.py md5 b75c13aa (Q at a VI minimum is now standard modularity, gamma=1, of the partitions found at that gamma; it was Q_gamma). The sweep reproduced the stored gammas, mean_vi, std_vi, Q_per_gamma, ncomm_per_gamma, repeats and seed exactly. local_minima changed only because the current _find_local_minima treats the zero-VI plateau at gamma 0.9-1.0 (mean VI 2.8e-17 and 2.6e-17) as one minimum and reports its midpoint, 0.9; the old strict test reported 1.0. The minima at gamma 0.7 and 0.9 find the same 4-community partition (standard Q 0.4908 at both). All other fields in this file are from the original run."
+  },
+  "hierarchical": {
+    "sweep": [
+      {
+        "gamma": 0.5,
+        "Q": 0.6468423622619947,
+        "n_comm": 3
+      },
+      {
+        "gamma": 0.8,
+        "Q": 0.5566521754886741,
+        "n_comm": 4
+      },
+      {
+        "gamma": 1.0,
+        "Q": 0.49077780621279354,
+        "n_comm": 4
+      },
+      {
+        "gamma": 1.5,
+        "Q": 0.34752911385280993,
+        "n_comm": 7
+      },
+      {
+        "gamma": 2.0,
+        "Q": 0.2608586397308331,
+        "n_comm": 8
+      },
+      {
+        "gamma": 3.0,
+        "Q": 0.12542903025086738,
+        "n_comm": 39
+      }
+    ],
+    "n_modular": 4,
+    "total": 6,
+    "nesting_scores": [
+      1.0,
+      1.0,
+      0.9994047619047619,
+      0.99745670995671,
+      0.9383479768095153
+    ],
+    "mean_nesting": 0.9848039546965797,
+    "std_nesting": 0.007916258898952243,
+    "n_seeds": 10,
+    "all_nestings": [
+      0.987,
+      0.9919,
+      0.9879,
+      0.9883,
+      0.9761,
+      0.9911,
+      0.9921,
+      0.9733,
+      0.9717,
+      0.9884
+    ],
+    "pass": true
+  },
+  "fractal": {
+    "available": false,
+    "reason": "insufficient_scaling_range",
+    "diameters": [
+      2,
+      4
+    ],
+    "box_counts": [
+      13,
+      1
+    ]
+  },
+  "evidence": {
+    "clustering_enriched": "pass",
+    "path_near_random": "pass",
+    "small_world_sigma_er": "pass",
+    "modularity_enriched": "pass",
+    "global_eff_near_random": "pass",
+    "local_eff_enriched": "pass",
+    "connector_hubs": "pass",
+    "rich_club": "pass",
+    "propermulti_vi_stability": "pass",
+    "fractal_scaling": "fail"
+  }
+}

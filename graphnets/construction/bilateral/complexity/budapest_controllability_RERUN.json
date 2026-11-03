@@ -1,0 +1,14 @@
+{
+  "name": "../Budapest/budapest_connectome.gml",
+  "n": 1015,
+  "m": 70654,
+  "density": 0.1373,
+  "avg_ctrl_mean": 1.1004,
+  "avg_ctrl_std": 0.1112,
+  "avg_ctrl_cv": 0.1011,
+  "modal_ctrl_mean": 0.9957,
+  "modal_ctrl_std": 0.0022,
+  "modal_ctrl_cv": 0.0022,
+  "corr_degree_avg_ctrl": 0.8751,
+  "corr_degree_modal_ctrl": -1.0
+}

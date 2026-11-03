@@ -1,0 +1,39 @@
+{
+  "graph": "../Budapest/budapest_connectome.gml",
+  "nodes": 1015,
+  "edges": 70654,
+  "orbit_entropy": {
+    "vertex_orbits": 1015,
+    "edge_orbits": 70654,
+    "aut_group_size": "1.0e0",
+    "edge_orbit_entropy_bits": 16.10848361904436,
+    "edge_orbit_entropy_max": 16.108483619044364,
+    "edge_orbit_entropy_normalized": 0.9999999999999998,
+    "largest_orbit": 1,
+    "smallest_orbit": 1
+  },
+  "estrada": {
+    "estrada_index": 5.208838794576275e+77,
+    "estrada_index_log10": 77.7167409169049,
+    "estrada_index_per_node": 5.131860881355937e+74
+  },
+  "graph_energy": {
+    "graph_energy": 5778.156984492141,
+    "graph_energy_per_node": 5.692765501962701
+  },
+  "kirchhoff": {
+    "kirchhoff_index": 10849.189410889445,
+    "kirchhoff_index_per_n2": 0.010530893164977986
+  },
+  "offdiagonal": {
+    "offdiagonal_complexity": 5.406280483047667,
+    "full_degree_pair_entropy": 9.899389946554095,
+    "degree_distribution_entropy": 5.405371489078062,
+    "n_offdiag_edges": 70345,
+    "n_diag_edges": 309,
+    "unique_degree_diffs": 430,
+    "unique_degree_pairs": 25424,
+    "unique_degrees": 276,
+    "density": 0.13729753888905083
+  }
+}

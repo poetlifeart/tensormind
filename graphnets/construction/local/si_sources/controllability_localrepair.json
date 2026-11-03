@@ -1,0 +1,14 @@
+{
+  "name": "/home/vahid/Desktop/emergencesimply/modular_run/repro_local_repair_quotient.npz",
+  "n": 1015,
+  "m": 67094,
+  "density": 0.1304,
+  "avg_ctrl_mean": 1.0937,
+  "avg_ctrl_std": 0.1501,
+  "avg_ctrl_cv": 0.1372,
+  "modal_ctrl_mean": 0.9961,
+  "modal_ctrl_std": 0.002,
+  "modal_ctrl_cv": 0.002,
+  "corr_degree_avg_ctrl": 0.8183,
+  "corr_degree_modal_ctrl": -1.0
+}

@@ -70,7 +70,13 @@ display_quotient.py       community-ordered adjacency rendering
 make_figures.py           writes the six figures into figures/
 
 graphs/                   the parent and quotient
-reference/                Budapest: 1,015 nodes, 70,654 edges, plus edge weights
+reference/                Budapest: 1,015 nodes, 70,654 edges, plus edge weights,
+                          and its nine-criterion audit (audit_budapest_1000.json)
+audits/                   the nine-criterion audits of the parent and quotient
+complexity/               the complexity battery behind the paper's complexity table,
+                          quotient (constructpy_coarse_*) and Budapest (*_RERUN, census)
+extra/                    compute_extra.py and its extra_values.json: block shares,
+                          effective diameter, triangles, distance profiles
 blockwise/                the alternative coarsening (see below)
 ```
 

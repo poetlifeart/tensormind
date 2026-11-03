@@ -1,0 +1,73 @@
+{
+ "inputs": {
+  "/home/vahid/python_programs/tensormind/graphnets/construction/bilateral/graphs/cnew_coarse.npz": "24905193c2686dfa67149b35e7f48c40",
+  "/home/vahid/python_programs/tensormind/graphnets/construction/bilateral/graphs/cnew_parent.npz": "56290cd217d39dbbd17b84327cfcc359",
+  "/home/vahid/python_programs/tensormind/graphnets/construction/bilateral/reference/budapest_1015_70654.edgelist": "768cdd7fb896a830cd1573729a783c34"
+ },
+ "script": "/home/vahid/python_programs/tensormind/graphnets/construction/bilateral/extra/compute_extra.py",
+ "networkx": "3.5",
+ "quotient_8k": {
+  "n": 1015,
+  "m": 64760,
+  "mean_triangles_per_node": 5087.781280788177,
+  "effective_diameter": 2.697585988949375
+ },
+ "budapest": {
+  "n": 1015,
+  "m": 70654,
+  "mean_triangles_per_node": 6794.8078817733995,
+  "effective_diameter": 2.730848296573624
+ },
+ "budapest_block_shares": {
+  "louvain_seed": 2,
+  "sizes": [
+   307,
+   306,
+   201,
+   201
+  ],
+  "Q": 0.5574332531069874,
+  "within_lobe_pct": 83.2649248450194,
+  "major_minor_same_hemisphere_pct": 15.500891669261472,
+  "major_major_across_pct": 0.9864975797548617,
+  "minor_to_opposite_hemisphere_pct": 0.24768590596427661,
+  "minor_to_opposite_hemisphere_edges": 175,
+  "interhemispheric_edges": 872,
+  "major_major_share_of_interhemispheric_pct": 79.93119266055047,
+  "block_edge_matrix": [
+   [
+    19931,
+    697,
+    5544,
+    87
+   ],
+   [
+    697,
+    20372,
+    45,
+    5408
+   ],
+   [
+    5544,
+    45,
+    9099,
+    43
+   ],
+   [
+    87,
+    5408,
+    43,
+    9428
+   ]
+  ]
+ },
+ "distance_profiles": {
+  "pure_power_edges": 119164,
+  "pure_power_distinct_profiles": 1520,
+  "pure_power_diameter": 7,
+  "orbit_bound": 1540,
+  "parent_edges": 477584,
+  "parent_distinct_profiles": 8000,
+  "parent_diameter": 7
+ }
+}

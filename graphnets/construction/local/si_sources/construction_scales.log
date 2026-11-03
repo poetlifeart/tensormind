@@ -1,0 +1,11 @@
+n=    49 b=      240 product m=     162 prune target=     24 after prune+repair=    102 add target=     43 final=    102 (0.425 b)  connected=True mono=0
+n=   343 b=    4,485 product m=   1,836 prune target=    448 after prune+repair=    837 add target=    807 final=    837 (0.187 b)  connected=True mono=0
+n=  2401 b=   83,173 product m=  15,066 prune target=  8,317 after prune+repair= 10,005 add target= 14,971 final= 14,971 (0.180 b)  connected=True mono=0
+      closure: need 4,966, centres scanned 1,208 of 2,401 (50.3%), stopped early True, candidates 24,842
+n= 16807 b=1,540,662 product m= 269,478 prune target=154,066 after prune+repair=171,611 add target=277,319 final=277,319 (0.180 b)  connected=True mono=0
+      closure: need 105,708, centres scanned 14,198 of 16,807 (84.5%), stopped early True, candidates 528,998
+
+final-scale closure: legal open pairs 1,027,590; chosen 105,708
+  true common-neighbour count of chosen: mean 15.50, min 3.0
+  top-105,708 by true count: threshold 10.0 (102,115 strictly above, 20,402 tied at it); mean true count of an ideal choice 19.37
+  chosen pairs that are strictly above the true threshold: 56,033 of 102,115

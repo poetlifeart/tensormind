@@ -256,9 +256,11 @@ Two things to know before running the audit, both in
   colour-respecting null; anything else gets the generic one. For the local
   quotient, `localrepair_quotient.npz` and `localrepair_quotient_audit.npz`
   give the same audit; only the recorded `layers` field differs.
-- Rich-club **counts** come in two kinds. The supplementary notes print floored
-  counts from `richclub_other_graphs.py`; the main article's 8,000-node quotient
-  table prints the audit's own unfloored count (241). The audit's PASS/FAIL
+- Rich-club **counts** in the main article, the supplementary material and
+  `docs/repository_notes.tex` are all the audit's own (every tested threshold, no
+  minimum club size), printed with the longest run. `richclub_other_graphs.py`
+  also reports counts restricted to thresholds with at least 20 nodes; those are
+  no longer quoted. See `graphnets/graphmetrics/README.md`. The audit's PASS/FAIL
   verdicts are correct and reproducible on their own.
 
 ## Runtimes
@@ -406,6 +408,11 @@ checks them against the JSONs, then prints:
 - ρ at matched club sizes of 500, 250, 150, 100, 50 and 20 nodes;
 - the two-node clubs;
 - where the heavy edges sit relative to the hubs.
+
+The runs behind the paper's Discussion are in `wrc_results/`, each with its log:
+`wrc_quotient_raw_axons_1000_v3.json` and `wrc_budapest_1000_v3.json`.
+`python3 wrc_compare.py --quotient wrc_results/wrc_quotient_raw_axons_1000_v3.json
+--budapest wrc_results/wrc_budapest_1000_v3.json` prints every number quoted there.
 
 ### Betweenness hubs — `gold_betweenness_hubs_sd.py`
 

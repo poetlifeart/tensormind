@@ -208,12 +208,12 @@ main article's comparison.
 | Graph+attn. | 0 / 1 / 2 | ep46 / 45 / 45 | 1.362 / 1.370 / 1.364 | 28.92 / 28.88 / 28.91 | 0.9073 / 0.9069 / 0.9072 | 0.0911 / 0.0913 / 0.0911 |
 | Graph+attn. | mean | | **1.365** | **28.90** | **0.9071** | **0.0912** |
 
-Pooled FID: 9.84 ± 0.07 (graph) against 11.53 ± 0.19 (U-Net), from
+Pooled FID: 9.84 ± 0.08 (graph) against 11.53 ± 0.23 (U-Net), from
 `eval_fid_2026-08-31.py`. The per-sample JSONs these were re-aggregated from are
 in `benchmark_8k/` (`indist_graph_s{0,1,2}.json`, `traindist_unet_s{0,1,2}_ep*.json`,
 6,000 records each; the mean over `per_sample` gives the table), and the FID
-results are in `benchmark_8k/fid/`. The ± is the standard deviation over the three
-seeds (ddof = 0).
+results are in `benchmark_8k/fid/`. The ± is the sample standard deviation over the
+three seeds (ddof = 1).
 
 ## Results — the 16,807-node substrate (auxiliary, supplementary notes)
 
@@ -246,8 +246,9 @@ Final validation loss: 0.043542 with attention, 0.043599 without, a gap of
 (L1 1.4506 → 1.4099) but that is a change in the sample mix, not in model
 behaviour. The training band's floor at 0.09 starves the 0-10% bucket
 (652 → 64 samples) and its target ceiling at 0.49 starves 50-60%
-(827 → 240, reached only by overshoot). The four middle buckets, which both
-bands populate properly, agree to within 0.01. On this auxiliary substrate the
+(827 → 240, reached only by overshoot). Averaged over the four middle buckets,
+which both bands populate properly, L1 agrees to within 0.01; bucket by bucket
+the difference reaches 0.014. On this auxiliary substrate the
 supplementary notes report the benchmark band as primary and the training band as
 a robustness check. The main article's 8k comparison above uses the training
 band only.

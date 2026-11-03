@@ -29,7 +29,7 @@
 
 \title{Repository notes for\\
 \emph{Chromatically Constrained Tensor Graphs: Concurrency and Connectome Topology}}
-\author{Vahid R. Ramezani \and Benjamin Englard}
+\author{Vahid R. Ramezani}
 \date{}
 
 \begin{document}
@@ -338,7 +338,7 @@ Coarsening is performed independently within each block.   Louvain is run at
 307/306/201/201
 \]
 are reached. These four target counts are the only numerical quantities taken
-from the Budapest reference in this construction. Supernodes are joined in
+from the Budapest reference in this coarsening procedure. Supernodes are joined in
 the quotient whenever at least one parent edge crosses between them; no
 quotient thinning follows. The strict quotient therefore contains
 \[
@@ -516,10 +516,11 @@ reconstructed by complete counting of these sets.
 \paragraph{Forward strict-coarsening obstruction.}
 Strict collapse of the unchanged integrated parent under this map yields
 \(143{,}679\) cross-supernode relations, with modularity \(Q=0.124\),
-clustering \(C=0.373\), and characteristic path length \(1.725\).  A sweep of
-\(25\) additional strict coarsenings, all forced to \(1{,}015\) groups,
-includes Leiden RB and CPM, balanced METIS, Louvain--METIS hybrids, nested
-maps, box-covering maps, and a random balanced control.  The best modularity
+clustering \(C=0.378\), and characteristic path length \(1.721\).  A sweep of
+\(21\) additional strict coarsenings, \(14\) of them at exactly \(1{,}015\)
+groups, includes Leiden RB at six resolutions and CPM at four, balanced
+METIS, three size-capped Leiden variants, six nested two-level maps, and a
+random balanced control.  The best modularity
 observed is \(0.288\), still below Budapest's \(0.5574\).  The fixed-parent
 forward problem therefore does not reach the target mesoscale regime.
 
@@ -732,8 +733,9 @@ are modulated by graph-derived features.
 
 The graph-plus-attention model contains $74{,}911{,}834$ parameters on the
 $8{,}000$-node substrate, compared with $87{,}103{,}619$ for the matched U-Net
-baseline. The graph's five sparse operators account for $806{,}871$ trainable
-parameters and the same-phase attention blocks for $12{,}864$.
+baseline. The graph module, five sparse operators ($806{,}551$ edge weights)
+and their five layer normalizations, holds $806{,}871$ trainable parameters,
+and the same-phase attention blocks hold $12{,}864$.
 
 The final comparison uses three independently trained seeds per model under
 the same train/validation split, mask generator, optimizer, and checkpoint
@@ -769,10 +771,8 @@ from
 U(0.09,0.49).
 \]
 Across \(30{,}000\) generated training masks, the achieved missing fractions
-span approximately
-\[
-[0.0904,0.6040].
-\]
+run from about \(0.09\) to beyond \(0.60\), with \(99.9\%\) of them below
+\(0.57\).
 The broader benchmark instead samples target coverage from
 \[
 U(0.02,0.70).
@@ -783,10 +783,10 @@ lie below the training floor and within the \(0\)--\(20\%\) coverage band;
 the \(20\)--\(40\%\) and \(40\)--\(60\%\) bands lie within the achieved
 training range.
 
-The benchmark-mask distribution is the primary reported evaluation because it
-is the protocol used for comparison with the matched U-Net baseline.
-Evaluation on the training-mask distribution is reported as a robustness
-check. Aggregates from the two mask distributions are not interpreted as a
+On this auxiliary substrate the benchmark-mask distribution is reported first
+and the training-mask distribution as a robustness check. The main article's
+comparison with the matched U-Net, on the \(8{,}000\)-node substrate, uses the
+training-mask distribution only. Aggregates from the two mask distributions are not interpreted as a
 direct performance comparison because the distributions populate the six
 coverage buckets differently.
 
@@ -841,12 +841,11 @@ an allowed directed sparse operator,
 \[
 Y_{b,u,c}
 =
-b_u+
 \sum_{v:\,v\to u\ {\rm allowed}}
 \theta_{uv}X_{b,v,c},
 \]
 where \(\theta_{uv}\) is the learned scalar associated with an allowed graph
-connection and \(b_u\) is the learned node bias. Absent graph connections
+connection. There is no node bias. Absent graph connections
 carry no sparse edge parameter.
 
 
@@ -1014,12 +1013,14 @@ batch size \(2\), gradient clipping at norm \(1.0\), and a cosine
 learning-rate schedule decaying to zero. There is no early stopping.
 
 Parameters in the encoder, decoder, and twin path use the base learning rate
-\(3\times10^{-4}\) with weight decay \(10^{-4}\). The sparse-graph-plus-
-collector group uses a \(10\times\) learning-rate multiplier,
+\(3\times10^{-4}\) with weight decay \(10^{-4}\). The group holding the sparse
+graph, its layer normalizations, the supernode attention, and the collector
+uses a \(10\times\) learning-rate multiplier,
 \[
 3\times10^{-3},
 \]
-with weight decay \(10^{-5}\). The U-Net comparison should therefore be
+with weight decay \(10^{-5}\); normalization scales and biases are not decayed
+in either group. The U-Net comparison should therefore be
 interpreted as an architecture-level computational comparison rather than as a
 topology-only ablation.
 
@@ -1047,9 +1048,9 @@ The pixel loss is
 \[
 \mathcal L_{\rm pix}
 =
-5\,\|(1-m)\odot(\hat x-x)\|_1
+5\,\frac{\|(1-m)\odot(\hat x-x)\|_1}{3\,\|1-m\|_1}
 +
-\|m\odot(\hat x-x)\|_1,
+\frac{\|m\odot(\hat x-x)\|_1}{3\,\|m\|_1},
 \]
 with the observed-region term applied to the raw network output. A VGG16
 perceptual loss on the hidden region is added with weight \(0.1\).
@@ -1087,8 +1088,7 @@ SD
 \end{tabular}
 \caption{Seed-level performance of the graph-plus-attention model on the
 benchmark mask distribution. Values are means over the six coverage buckets
-on the held-out reporting split. FID is omitted because it has not been
-recomputed for the new three-seed graph experiment.}
+on the held-out reporting split. FID was not computed for these runs.}
 \label{tab:inpainting-graph-seeds}
 \end{table}
 
@@ -1113,21 +1113,23 @@ training-mask distribution. The corresponding results are
 \text{Mean}
 &1.4135&29.347&0.90539&0.09207\\
 \text{SD}
-&0.0031&0.005&0.00015&0.00033\\
+&0.0031&0.005&0.00014&0.00033\\
 \bottomrule
 \end{array}
 \]
 The training-band aggregate should not be interpreted as an improvement over
 the benchmark aggregate, because the two mask distributions populate the
-coverage buckets differently. In the four central coverage buckets that are
-well populated under both distributions, L1 differs by less than \(0.01\)
-percentage points and PSNR by less than \(0.03\) dB across the measured runs.
+coverage buckets differently. Averaged over the four central coverage buckets,
+which are well populated under both distributions, L1 differs by less than
+\(0.01\) percentage points and PSNR by less than \(0.03\) dB in every measured
+run; bucket by bucket the differences reach \(0.018\) percentage points and
+\(0.042\) dB.
 In this toy example, a single run with the attention blocks removed
 performed about the same as the attention-equipped model.
 
-The matched U-Net remains the principal architectural baseline and is evaluated
-under the benchmark-mask protocol. No U-Net result on the training-mask
-distribution is inferred here. The inpainting experiment therefore supports
+The matched U-Net is compared with the graph model in the main article's
+\(8{,}000\)-node experiment, on the training-mask distribution; no U-Net
+comparison is reported for this substrate. The inpainting experiment therefore supports
 the narrower conclusion that the final fine graph can be instantiated as a
 sparse recurrent computational substrate and trained reproducibly end to end;
 it does not isolate the contribution of graph topology alone.
@@ -1144,8 +1146,8 @@ stated otherwise, each scored comparison is evaluated against
 degree-preserving null graphs generated by degree-preserving edge randomization, so that the result is not merely a consequence of the degree sequence
 \cite{MaslovSneppen2002,VasaMisic2022}.  Enrichment criteria (clustering, modularity, local efficiency, and the significance clauses of the rich-club test) require the empirical value to exceed the null ensemble at \(p<0.05\), i.e.\ above the 95th percentile of the null distribution.
 
-The descriptive box-covering and broad-degree checks are reported to
-characterize the graph family, but they are not counted among the nine scored
+The descriptive box-covering check is reported to
+characterize the graph family, but it is not counted among the nine scored
 quotient-level criteria.  This is especially important at the dense
 \(1{,}015\)-node quotient scale, where graph distances are too compressed for
 box-covering fits to be interpreted in the same way as on the large sparse
@@ -1156,7 +1158,7 @@ parent graph.
 \paragraph{1. Clustering enrichment.}
 Brain networks are locally clustered: neighbors of a node tend to be
 connected to one another more often than in a comparable random graph.
-We therefore require clustering, or transitivity, to be significantly
+We therefore require the average clustering coefficient to be significantly
 larger than the degree-preserving null ensemble. This captures the
 segregated local structure emphasized in small-world network theory
 \cite{WattsStrogatz1998}.  Clustering enrichment is not by itself a small-world criterion. Rather,
@@ -1167,9 +1169,9 @@ only when this local clustering is combined with near-random path length.
 \paragraph{2. Path length near random.}
 Small-world organization also requires short global paths. We compare
 the average shortest-path length of the graph to that of matched random
-graphs and require it to remain close to random. Operationally, the audit
-uses a tolerance of approximately 25 percent above the random-graph path
-length. This prevents graphs from passing merely because they are highly
+graphs and require it to remain close to random. Operationally, the criterion
+passes when the ratio of the path length to the degree-preserving null mean
+is at most \(1.25\). This prevents graphs from passing merely because they are highly
 clustered but globally lattice-like.  Shortest-path quantities were computed exactly on the largest connected
 component using sparse all-pairs shortest paths.  We used SciPy's
 \texttt{csgraph.shortest\_path} routine with Dijkstra mode on the
@@ -1346,8 +1348,13 @@ ensemble:
 {\langle R_{\mathrm{null}}(k) \rangle}.
 \]
 A value $\rho(k)>1$ means that high-degree nodes are more
-interconnected than in matched null graphs. In our audit, rich-club
-organization passes when $R_{\mathrm{norm}}(k)>1$ with statistical significance over a run of at least three consecutive degree thresholds, indicating a supported high-degree backbone \cite{Colizza2006,vandenHeuvel2011}.
+interconnected than in matched null graphs. In our audit, a degree
+threshold $k$ is tested when it occurs in the empirical graph and in every
+null graph, and is significant when $\rho(k)>1$ and the one-sided permutation
+p-value $p=(1+\#\{R_{\mathrm{null}}(k)\ge R(k)\})/(M+1)$ over the $M=1{,}000$
+null graphs is below $0.05$. Rich-club organization passes when the
+significant thresholds include a run of at least three consecutive integer
+values of $k$, indicating a supported high-degree backbone \cite{Colizza2006,vandenHeuvel2011}. Counts of significant thresholds are taken over all tested $k$, with no minimum club size.
 
 \paragraph{9. Multi-resolution VI stability.}
 
@@ -1361,8 +1368,8 @@ Hierarchical modular organization is tested by applying Louvain community
 detection at several resolution parameters $\gamma$. The resolution
 parameter controls the scale of the detected communities: smaller values
 favor larger communities, while larger values favor smaller communities.
-At each fixed value of $\gamma$, we repeat Louvain several times with
-different random seeds. These repeats test whether the community structure
+At each of eleven values of $\gamma$ from $0.5$ to $3.0$, we repeat Louvain
+$20$ times with different random seeds. These repeats test whether the community structure
 at that particular resolution is reproducible.
 
 We compare the repeated community partitions using variation of
@@ -1382,10 +1389,15 @@ where $\mathcal{P}$ and $\mathcal{Q}$ are two detected community
 partitions, $H$ denotes partition entropy, and $I$ denotes mutual
 information. Low VI means that repeated runs found similar community
 assignments. We then look across the tested values of $\gamma$ for local
-minima of the mean VI. A local minimum identifies a resolution at which
-the community structure is especially reproducible. We count such a
-scale only when the corresponding modularity is also nontrivial, with
-$Q>0.3$ \cite{Meila2007,Betzel2017modular}. The criterion passes when at
+minima of the mean VI over all pairs of repeats. A run of consecutive
+resolutions with numerically equal mean VI (for example, exactly zero) that
+lies below both neighbours counts as one minimum, placed at its midpoint (the
+lower of the two middle values when the run has even length); the end points
+of the sweep are never minima. A local minimum identifies a resolution at
+which the community structure is especially reproducible. We count such a
+scale only when the standard modularity ($\gamma=1$) of the partitions found
+at that resolution, averaged over the repeats, is nontrivial, $Q>0.3$
+\cite{Meila2007,Betzel2017modular}. The criterion passes when at
 least one VI-stable modular scale is present.
 
 
@@ -1500,8 +1512,8 @@ as a target and a miss.
 The local construction, the original integrated parent, and the final
 relocation substrate are distinct fine-scale graphs.  The inverse procedure
 changes edge placement under the fixed \(1{,}015\)-supernode causal partition;
-the final relocation substrate is the graph used directly by the recurrent
-neural model.
+the final relocation substrate is the graph used by the auxiliary
+\(16{,}807\)-node recurrent model (Supplementary Section~\ref{supp:inpainting-methods}).
 
 \subsubsection{Local parent graph}
 The local construction gives
@@ -1561,13 +1573,13 @@ Against \(100\) tripartite degree-preserving nulls it passes seven of the nine
 criteria, failing only the tests requiring path length and global efficiency
 to remain near their randomized counterparts.  This is a near-randomness
 failure rather than an absolute long-path regime: approximately \(93\%\) of
-pairs are within six hops, the maximum observed hop distance is \(17\), and a
+pairs are within six hops, the maximum hop distance is \(19\), and a
 same-size ring lattice has average path length about \(210.6\).  The
 descriptive box-covering fit is
 \[
 d_B=3.625,\qquad R^2=0.952.
 \]
-The recurrent neural model uses this final relocation substrate directly.
+The auxiliary \(16{,}807\)-node recurrent model (Supplementary Section~\ref{supp:inpainting-methods}) uses this final relocation substrate directly.
 
 
 
@@ -1578,7 +1590,7 @@ The recurrent neural model uses this final relocation substrate directly.
 
 After coarsening, the local quotient passes the same nine scored topology
 criteria used below for the final quotient: clustering enrichment,
-near-random path length, degree-preserving small-worldness, modularity
+near-random path length, small-worldness (\(\sigma_{\rm ER}\)), modularity
 enrichment, near-random global efficiency, local efficiency enrichment,
 connector hubs, rich-club organization, and multi-resolution VI-stable
 modularity.
@@ -1590,7 +1602,7 @@ modularity.
 \renewcommand{\arraystretch}{1.05}
 \caption{Nine-criterion topology audit for the local quotient
 (\(n=1{,}015\), \(|E|=67{,}094\)) against the Budapest Reference Connectome.
-Parenthetical values are ratios to degree-preserving null means.  Both
+Parenthetical values are ratios to degree-preserving null means, except the scored small-worldness index \(\sigma_{\mathrm{ER}}\), which uses Erd\H{o}s--R\'enyi \(G(n,m)\) nulls.  Both
 graphs pass all nine scored criteria.}
 \label{tab:local-repair-nine-criteria}
 \begin{tabularx}{\textwidth}{p{0.26\textwidth} X X c}
@@ -1604,8 +1616,8 @@ Modularity enriched & \(Q=0.524\)\,(\(8.24\times\)) & \(9.1\times\) & PASS \\
 Global efficiency near random & \(E_{\mathrm{glob}}=0.548\)\,(\(0.97\times\)) & \(0.90\times\) & PASS \\
 Local efficiency enriched & \(E_{\mathrm{loc}}=0.737\)\,(\(1.24\times\)) & \(1.38\times\) & PASS \\
 Connector hubs & \(4\) hubs & \(4\) hubs & PASS \\
-Rich-club organization & \(294\) sig.\ thresholds; run \(177\) & \(212\) sig.\ thresholds; run \(212\) & PASS \\
-Multi-resolution VI stability & stable partition & stable partition & PASS \\
+Rich-club organization & \(330\) significant thresholds, longest run \(177\) & \(292\) significant thresholds, longest run \(212\) & PASS \\
+Multi-resolution VI stability & \(1\) stable modular scale & \(2\) stable modular scales & PASS \\
 \midrule
 \multicolumn{4}{l}{\textbf{Score: \(9/9\) for both graphs.}} \\
 \bottomrule
@@ -1616,9 +1628,9 @@ The local-quotient audit uses \(100\) degree-preserving nulls for the main
 metric criteria and \(1{,}000\) nulls for rich-club testing.  Rich-club
 results are reported as the number of significant degree thresholds together
 with the longest consecutive significant run, both derived from the same
-\(1{,}000\)-null curves.  Threshold counts are restricted to degree
-thresholds \(k\) for which at least \(20\) nodes have degree \(>k\), with
-significance assessed at \(p<0.05\).  For connector hubs, the reported value
+\(1{,}000\)-null curves.  A degree threshold \(k\) is tested when it occurs
+in the empirical graph and in every null graph, and counts as significant when
+the normalized coefficient exceeds \(1\) at \(p<0.05\).  For connector hubs, the reported value
 is the participation-based hub count, and \(\times\) denotes a multiple of
 the corresponding random-null value.
 
@@ -1681,7 +1693,7 @@ than interpreted as strong independent evidence.}
 
 The local quotient is close to Budapest on spanning-tree entropy and Fiedler
 value.  The strongest mismatch is the spectral bisection cut; as shown in
-the main article, the local quotient does separate cleanly along its own
+the supplementary material, the local quotient does separate cleanly along its own
 communities (a community-aligned cut of \(6.27\%\)), but its Fiedler
 direction does not follow them.  The low Hoffman bound is not simply a failure: it is
 the spectral signature of the local graph remaining closer to the underlying
@@ -1799,8 +1811,9 @@ coarse relations, leaving \(236{,}167\) parent edges, three connected
 components, and minimum degree one.  Thus the target support cannot be treated
 as a strict quotient of the unchanged parent.
 
-The obstruction is not specific to this partition.  Twenty-five alternative
-strict coarsenings were forced to exactly \(1{,}015\) groups.  Representative
+The obstruction is not specific to this partition.  Twenty-one alternative
+strict coarsenings were recorded, fourteen of them at exactly \(1{,}015\)
+groups and the rest at \(326\)--\(1{,}014\).  Representative
 results are shown in Table~\ref{tab:strict-coarsening-sweep}.
 
 \begin{table}[H]
@@ -1819,7 +1832,7 @@ Leiden RB, res.~20 & \(141{,}633\) & \(0.124\) & \(0.373\) & \(1.725\)\\
 Random balanced & \(234{,}240\) & \(0.040\) & \(0.516\) & \(1.545\)\\
 \bottomrule
 \end{tabular}
-\caption{Representative members of the 25-map strict-coarsening sweep.  No tested strict coarsening of the unchanged integrated parent reaches the Budapest modular regime.}
+\caption{Representative members of the 21-map strict-coarsening sweep.  No tested strict coarsening of the unchanged integrated parent reaches the Budapest modular regime.}
 \label{tab:strict-coarsening-sweep}
 \end{table}
 
@@ -1867,7 +1880,7 @@ Relations with weight \(>18\) & \(41\) & \(40\)\\
 \label{supp:final-quotient}
 \emph{Exploratory; not part of the main article's reported results.}
 
-The single final quotient reported in the paper has
+The final strict quotient of this exploratory pipeline has
 \[
 n=1{,}015,\qquad m=71{,}098,\qquad \rho=0.1382,
 \]
@@ -1932,7 +1945,7 @@ Modularity enriched & \(Q=0.4908\), \(8.00\times\) null & PASS\\
 Global efficiency near random & \(E_{\rm glob}=0.5492\), \(0.966\times\) null & PASS\\
 Local efficiency enriched & \(E_{\rm loc}=0.7304\), \(1.216\times\) null & PASS\\
 Connector hubs & participation-based connector structure present & PASS\\
-Rich-club organization & \(272\) significant thresholds; longest run \(272\) & PASS\\
+Rich-club organization & \(285\) significant thresholds; longest run \(285\) & PASS\\
 Multi-resolution VI stability & stable modular scale present & PASS\\
 \midrule
 \multicolumn{2}{l}{\textbf{Overall score: \(9/9\).}} & \(9/9\)\\
@@ -1962,15 +1975,15 @@ profiles are close; the largest residual is spectral.
 \end{figure}
 
 \subsubsection{Rich-club organization}
-Using \(1{,}000\) degree-preserving nulls, the \(\geq20\)-node threshold
-floor, and \(p<0.05\), the final quotient has \(272\) significant degree
-thresholds in one consecutive run of length \(272\).  Budapest has \(212\)
-significant thresholds, also in one run.
+Using \(1{,}000\) degree-preserving nulls and \(p<0.05\), the final quotient
+has \(285\) significant degree thresholds in one consecutive run of length
+\(285\).  Budapest has \(292\) significant thresholds, with a longest
+consecutive run of \(212\).
 
 \begin{figure}[t]
 \centering
 \includegraphics[width=\textwidth]{figures/richclub_rho_degmatch_vs_budapest.png}
-\caption{Normalized rich-club coefficient for the final strict quotient (left) and Budapest (right), each evaluated against \(1{,}000\) degree-preserving null graphs and restricted to thresholds retaining at least \(20\) nodes.  The final quotient has a significant run of length \(272\), compared with \(212\) for Budapest.}
+\caption{Normalized rich-club coefficient for the final strict quotient (left) and Budapest (right), each evaluated against \(1{,}000\) degree-preserving null graphs.  The plot shows the thresholds that retain at least \(20\) nodes.  Over all tested thresholds the final quotient has a significant run of length \(285\), compared with \(212\) for Budapest.}
 \label{fig:richclub-rho}
 \end{figure}
 

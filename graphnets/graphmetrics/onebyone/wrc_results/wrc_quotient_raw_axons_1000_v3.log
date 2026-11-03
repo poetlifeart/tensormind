@@ -1,0 +1,29 @@
+quotient: 1015 nodes, 64760 edges, max degree 383, weights ['raw', 'axons'], 1000 nulls (audit)
+  50/1000 nulls  34s
+  100/1000 nulls  57s
+  150/1000 nulls  86s
+  200/1000 nulls  114s
+  250/1000 nulls  143s
+  300/1000 nulls  171s
+  350/1000 nulls  199s
+  400/1000 nulls  227s
+  450/1000 nulls  256s
+  500/1000 nulls  283s
+  550/1000 nulls  306s
+  600/1000 nulls  334s
+  650/1000 nulls  363s
+  700/1000 nulls  391s
+  750/1000 nulls  416s
+  800/1000 nulls  445s
+  850/1000 nulls  475s
+  900/1000 nulls  502s
+  950/1000 nulls  531s
+  1000/1000 nulls  554s
+  first rewiring disconnected for 0 seeds; 0 kept nulls disconnected
+raw              FDR-significant 341/374  regime k 33..373, nodes 1013 -> 2, 238 node sets, 0 non-significant inside, rho max 26.096 at k 357
+                 valid_regime (all k between lowest and highest significant k significant); rho max over all k 26.096 at k 357; p resolution 0.000999, 294 k there, BH needs 8
+axons            FDR-significant 341/374  regime k 33..373, nodes 1013 -> 2, 238 node sets, 0 non-significant inside, rho max 9.438 at k 357
+                 valid_regime (all k between lowest and highest significant k significant); rho max over all k 9.438 at k 357; p resolution 0.000999, 299 k there, BH needs 8
+binary           FDR-significant 235/374  regime k 45..271, nodes 991 -> 22, 212 node sets, 0 non-significant inside, rho max 1.195 at k 216
+                 valid_regime (cut into 3 ranges; one is >= 1.5x every other); rho max over all k 1.328 at k 357; p resolution 0.000999, 215 k there, BH needs 8
+Wrote /home/vahid/Downloads/wrc_rerun_raw_axons/wrc_quotient_raw_axons_1000_v3.json

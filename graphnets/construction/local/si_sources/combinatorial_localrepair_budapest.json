@@ -1,0 +1,149 @@
+{
+  "localrepair": {
+    "n": 1015,
+    "m": 67094,
+    "density": 0.1303796115467203,
+    "adj_lmax_div_d": {
+      "lambda_max": 182.47115409486167,
+      "avg_degree": 132.2049261083744,
+      "value": 1.380214485693837,
+      "time": 0.06987118721008301
+    },
+    "pg_eigengap": {
+      "top_eigenvalues": [
+        0.9999999999999997,
+        0.921144629781634,
+        0.8223648442073319,
+        0.7176472102037128,
+        0.6707782740320175
+      ],
+      "eigengap": 0.07885537021836564,
+      "time": 0.09853458404541016
+    },
+    "hoffman_bound": {
+      "hoffman_bound": 3.958381267311897,
+      "lambda_max": 182.47115409486156,
+      "lambda_min": -61.679390723245795,
+      "time": 0.07656407356262207
+    },
+    "log_spanning_forest": {
+      "log_spanning_tree_count": 4810.1831280368315,
+      "log_spanning_tree_per_n": 4.739096677868799,
+      "n_nonzero_eigs": 1014,
+      "note": "exact",
+      "time": 0.25977301597595215
+    },
+    "min_vc_frac": {
+      "size": 507.5,
+      "normalized": 0.5,
+      "time": 0.2997612953186035
+    },
+    "min_vc_approx": {
+      "size": 989,
+      "normalized": 0.9743842364532019,
+      "note": "2-approx upper bound",
+      "time": 0.008499622344970703
+    },
+    "min_cut_bal": {
+      "cut_size": 30005,
+      "normalized": 0.44720839419322145,
+      "partition_sizes": [
+        508,
+        507
+      ],
+      "fiedler_value": 2.9635006538031057,
+      "note": "spectral approx (Fiedler bisection)",
+      "time": 0.3316786289215088,
+      "cut_size_old": 30044,
+      "normalized_old": 0.44778966822666705,
+      "correction_note": "corrected 2026-09-08: non-deterministic spectral bisection (eigsh 'SM' order/sign + odd-n median tie); recomputed with rank-based splitting."
+    },
+    "max_matching": {
+      "size": 507,
+      "normalized": 0.9990147783251232,
+      "time": 4.272866487503052
+    },
+    "max_frac_matching": {
+      "size": 507.5,
+      "normalized": 1.0,
+      "time": 0.6628844738006592
+    },
+    "min_spanning_forest": {
+      "weight": 1014,
+      "n_components": 1,
+      "time": 0.09556722640991211
+    }
+  },
+  "budapest": {
+    "n": 1015,
+    "m": 70654,
+    "density": 0.13729753888905083,
+    "adj_lmax_div_d": {
+      "lambda_max": 178.94886202831634,
+      "avg_degree": 139.21970443349753,
+      "value": 1.2853702193700365,
+      "time": 0.06615352630615234
+    },
+    "pg_eigengap": {
+      "top_eigenvalues": [
+        1.0000000000000033,
+        0.9802927270104032,
+        0.77462647124614,
+        0.7667409135378245,
+        0.5744514922004073
+      ],
+      "eigengap": 0.019707272989600177,
+      "time": 0.07320380210876465
+    },
+    "hoffman_bound": {
+      "hoffman_bound": 7.907466064616072,
+      "lambda_max": 178.94886202831643,
+      "lambda_min": -25.90658576594291,
+      "time": 0.08887195587158203
+    },
+    "log_spanning_forest": {
+      "log_spanning_tree_count": 4845.72232118005,
+      "log_spanning_tree_per_n": 4.774110661261133,
+      "n_nonzero_eigs": 1014,
+      "note": "exact",
+      "time": 1.5172219276428223
+    },
+    "min_vc_frac": {
+      "size": 507.5,
+      "normalized": 0.5,
+      "time": 0.2985196113586426
+    },
+    "min_vc_approx": {
+      "size": 997,
+      "normalized": 0.9822660098522168,
+      "note": "2-approx upper bound",
+      "time": 0.007751941680908203
+    },
+    "min_cut_bal": {
+      "cut_size": 872,
+      "normalized": 0.012341834857191383,
+      "partition_sizes": [
+        508,
+        507
+      ],
+      "fiedler_value": 2.653737991099806,
+      "note": "spectral approx (Fiedler bisection)",
+      "time": 0.20396018028259277
+    },
+    "max_matching": {
+      "size": 507,
+      "normalized": 0.9990147783251232,
+      "time": 4.533143997192383
+    },
+    "max_frac_matching": {
+      "size": 507.5,
+      "normalized": 1.0,
+      "time": 0.63216233253479
+    },
+    "min_spanning_forest": {
+      "weight": 1014,
+      "n_components": 1,
+      "time": 0.11338353157043457
+    }
+  }
+}

@@ -1,0 +1,29 @@
+{
+  "graph": "/home/vahid/Desktop/emergencesimply/modular_run/repro_local_repair_quotient.npz",
+  "nodes": 1015,
+  "edges": 67094,
+  "estrada": {
+    "estrada_index": 1.7628498779791104e+79,
+    "estrada_index_log10": 79.24621532991631,
+    "estrada_index_per_node": 1.736797909339025e+76
+  },
+  "graph_energy": {
+    "graph_energy": 5886.775969603288,
+    "graph_energy_per_node": 5.7997792803973285
+  },
+  "kirchhoff": {
+    "kirchhoff_index": 11227.932886390896,
+    "kirchhoff_index_per_n2": 0.010898524969196919
+  },
+  "offdiagonal": {
+    "offdiagonal_complexity": 5.446446820452284,
+    "full_degree_pair_entropy": 9.733294629545615,
+    "degree_distribution_entropy": 5.28318013972067,
+    "n_offdiag_edges": 66744,
+    "n_diag_edges": 350,
+    "unique_degree_diffs": 435,
+    "unique_degree_pairs": 22761,
+    "unique_degrees": 272,
+    "density": 0.1303796115467203
+  }
+}

@@ -11,7 +11,7 @@ graph_brain_mild.npz          16,807 / 337,983     the parent, built by ../globa
         |
         |  step1_match_bundles.py         relocation + Budapest bundle match
         v
-parent_bigswap3_masks.npz     16,807 / 337,980
+parent_bigswap3_masks.npz     16,807 / 337,983
         |
         |  step2_symmetric_swap_lift.py   6,500-edge swap + Feeder inversion
         v
@@ -23,6 +23,10 @@ parent_degmatch_masks.npz     16,807 / 337,980     <-- FINAL PARENT
 graph_degmatch.npz            1,015  /  71,098     <-- FINAL QUOTIENT
 degmatch_w.npy                bundle weight per quotient edge
 ```
+
+`audits/` holds the nine-criterion audits the supplementary notes quote: the
+final quotient (`audit_degmatch_quotient_1000.json`) and the original
+integrated parent, 16,807 / 337,983 (`original_parent_audit_1000.json`).
 
 Run them in order from this directory:
 
@@ -141,7 +145,7 @@ goes inside supernodes. About 2,146 edges, 0.6% of the parent.
 | audit | **7/9**, 100 nulls | 9/9, 1,000 nulls |
 
 The substrate trades the two near-random path criteria for a large gain in every
-local and mesoscale property. It remains short-path in absolute terms: 4.49
+local and mesoscale property. It remains short-path in absolute terms: 4.51
 hops, 93% of node pairs within six, against 210.6 for an equally sparse ring
 lattice. It shares 50.3% of its edges with the original parent.
 

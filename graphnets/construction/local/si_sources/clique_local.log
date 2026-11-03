@@ -1,0 +1,107 @@
+Loading graph: ../construction/local/localrepair_quotient.npz
+  N=1,015, E=67,094, density=0.1304
+
+============================================================
+CLIQUE CENSUS
+============================================================
+  New max clique size: 4
+  New max clique size: 7
+  New max clique size: 22
+  New max clique size: 23
+  New max clique size: 24
+  New max clique size: 25
+  New max clique size: 26
+  New max clique size: 27
+  New max clique size: 28
+  New max clique size: 29
+  New max clique size: 30
+  New max clique size: 31
+  New max clique size: 32
+  New max clique size: 33
+  New max clique size: 34
+  New max clique size: 35
+  New max clique size: 36
+  New max clique size: 37
+  ... 500,000 cliques enumerated (6s, omega=37)
+  ... 1,000,000 cliques enumerated (11s, omega=37)
+  New max clique size: 38
+  ... 1,500,000 cliques enumerated (17s, omega=38)
+  ... 2,000,000 cliques enumerated (23s, omega=38)
+  New max clique size: 39
+  ... 2,500,000 cliques enumerated (29s, omega=39)
+  New max clique size: 40
+  New max clique size: 41
+  ... 3,000,000 cliques enumerated (36s, omega=41)
+  New max clique size: 42
+  New max clique size: 43
+  ... 3,500,000 cliques enumerated (44s, omega=43)
+  ... 4,000,000 cliques enumerated (51s, omega=43)
+  ... 4,500,000 cliques enumerated (57s, omega=43)
+  ... 5,000,000 cliques enumerated (64s, omega=43)
+  Complete: 5,030,566 maximal cliques (64.4s)
+
+  Clique number (omega): 43
+  Total maximal cliques: 5,030,566
+
+  Maximal clique size distribution h(k):
+      k         count    cumulative
+    ---       -------    ----------
+      2           189           189
+      3         3,754         3,943
+      4         3,934         7,877
+      5         2,172        10,049
+      6         1,291        11,340
+      7           587        11,927
+      8           435        12,362
+      9           357        12,719
+     10           474        13,193
+     11           443        13,636
+     12           661        14,297
+     13           864        15,161
+     14         1,480        16,641
+     15         2,038        18,679
+     16         3,120        21,799
+     17         4,976        26,775
+     18         7,210        33,985
+     19        11,204        45,189
+     20        18,313        63,502
+     21        30,829        94,331
+     22        51,171       145,502
+     23        84,160       229,662
+     24       137,555       367,217
+     25       197,394       564,611
+     26       282,093       846,704
+     27       375,419     1,222,123
+     28       472,704     1,694,827
+     29       558,893     2,253,720
+     30       595,672     2,849,392
+     31       578,669     3,428,061
+     32       509,805     3,937,866
+     33       390,552     4,328,418
+     34       258,991     4,587,409
+     35       162,638     4,750,047
+     36       106,700     4,856,747
+     37        74,684     4,931,431
+     38        47,340     4,978,771
+     39        26,771     5,005,542
+     40        15,133     5,020,675
+     41         6,877     5,027,552
+     42         2,492     5,030,044
+     43           522     5,030,566
+
+  Peak at k=30
+  BIMODAL: peaks at k=4 and k=30
+  Valley/peak ratio: 0.091
+
+  Node participation statistics:
+    P(v) mean:   147596.5
+    P(v) median: 22355.0
+    P(v) max:    2916875
+    P(v) std:    364519.2
+    P(v) Gini:   0.815
+    P-degree corr (r): 0.742
+    High-participation nodes (>mean+2std): 62 (6.1%)
+
+Results saved to /tmp/claude-1000/-home-vahid/35024967-977c-4994-9962-d3a35007a9c2/scratchpad/local_check/clique_local.json
+
+Done.

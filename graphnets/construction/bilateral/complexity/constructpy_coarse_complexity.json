@@ -1,0 +1,39 @@
+{
+  "graph": "cnew_coarse.npz",
+  "nodes": 1015,
+  "edges": 64760,
+  "orbit_entropy": {
+    "vertex_orbits": 1015,
+    "edge_orbits": 64760,
+    "aut_group_size": "1.0e0",
+    "edge_orbit_entropy_bits": 15.982815365189927,
+    "edge_orbit_entropy_max": 15.982815365189929,
+    "edge_orbit_entropy_normalized": 0.9999999999999999,
+    "largest_orbit": 1,
+    "smallest_orbit": 1
+  },
+  "estrada": {
+    "estrada_index": 5.509459864634769e+70,
+    "estrada_index_log10": 70.74110902365996,
+    "estrada_index_per_node": 5.428039275502235e+67
+  },
+  "graph_energy": {
+    "graph_energy": 5851.5608481038835,
+    "graph_energy_per_node": 5.765084579412693
+  },
+  "kirchhoff": {
+    "kirchhoff_index": 10359.702321664987,
+    "kirchhoff_index_per_n2": 0.010055766771011174
+  },
+  "offdiagonal": {
+    "offdiagonal_complexity": 5.258575186927224,
+    "full_degree_pair_entropy": 9.756831911445103,
+    "degree_distribution_entropy": 5.243095245197316,
+    "n_offdiag_edges": 64490,
+    "n_diag_edges": 270,
+    "unique_degree_diffs": 331,
+    "unique_degree_pairs": 21943,
+    "unique_degrees": 240,
+    "density": 0.1258440940138553
+  }
+}

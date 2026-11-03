@@ -1,0 +1,72 @@
+{
+  "n": 1015,
+  "m": 64760,
+  "density": 0.1258440940138553,
+  "adj_lmax_div_d": {
+    "lambda_max": 162.88742309753988,
+    "avg_degree": 127.60591133004927,
+    "value": 1.276488067047583,
+    "time": 0.0744011402130127
+  },
+  "pg_eigengap": {
+    "top_eigenvalues": [
+      1.0000000000000002,
+      0.9385355835406713,
+      0.7507962819442072,
+      0.7258761037140222,
+      0.6874736286845712
+    ],
+    "eigengap": 0.061464416459328874,
+    "time": 0.11033940315246582
+  },
+  "hoffman_bound": {
+    "hoffman_bound": 7.166920395443238,
+    "lambda_max": 162.88742309753974,
+    "lambda_min": -26.413089946466293,
+    "time": 0.08679413795471191
+  },
+  "log_spanning_forest": {
+    "log_spanning_tree_count": 4790.621041769182,
+    "log_spanning_tree_per_n": 4.7198236864721,
+    "n_nonzero_eigs": 1014,
+    "note": "exact",
+    "time": 0.13763070106506348
+  },
+  "min_vc_frac": {
+    "size": 507.5,
+    "normalized": 0.5,
+    "time": 0.2958486080169678
+  },
+  "min_vc_approx": {
+    "size": 1011,
+    "normalized": 0.9960591133004926,
+    "note": "2-approx upper bound",
+    "time": 0.007840871810913086
+  },
+  "min_cut_bal": {
+    "cut_size": 2404,
+    "normalized": 0.03712168004941322,
+    "partition_sizes": [
+      507,
+      508
+    ],
+    "fiedler_value": 6.898903561973149,
+    "note": "spectral approx (Fiedler bisection)",
+    "time": 0.1107172966003418
+  },
+  "max_matching": {
+    "size": 507,
+    "normalized": 0.9990147783251232,
+    "time": 4.2376627922058105
+  },
+  "max_frac_matching": {
+    "size": 507.5,
+    "normalized": 1.0,
+    "time": 0.5974335670471191
+  },
+  "min_spanning_forest": {
+    "weight": 1014,
+    "n_components": 1,
+    "time": 0.11099720001220703
+  }
+}

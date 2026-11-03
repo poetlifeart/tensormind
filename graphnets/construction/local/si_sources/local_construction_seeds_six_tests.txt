@@ -1,0 +1,11 @@
+seed 42  T1 degree 0.1113  T2 eff. diameter 0.2634  T3 hop plot 0.3771  T4 scree 1.0369  T5 network value 0.3882  T6 triangles 0.1744  SCORE (mean) 0.3919
+seed 0  T1 degree 0.1330  T2 eff. diameter 0.2597  T3 hop plot 0.3756  T4 scree 1.0392  T5 network value 0.3793  T6 triangles 0.1941  SCORE (mean) 0.3968
+seed 1  T1 degree 0.1222  T2 eff. diameter 0.2679  T3 hop plot 0.3799  T4 scree 1.0443  T5 network value 0.3813  T6 triangles 0.1823  SCORE (mean) 0.3963
+seed 2  T1 degree 0.1241  T2 eff. diameter 0.2692  T3 hop plot 0.3840  T4 scree 1.0474  T5 network value 0.3695  T6 triangles 0.1872  SCORE (mean) 0.3969
+seed 3  T1 degree 0.1310  T2 eff. diameter 0.2695  T3 hop plot 0.3850  T4 scree 1.0425  T5 network value 0.3714  T6 triangles 0.1931  SCORE (mean) 0.3988
+seed 4  T1 degree 0.1419  T2 eff. diameter 0.2700  T3 hop plot 0.3866  T4 scree 1.0428  T5 network value 0.3616  T6 triangles 0.2039  SCORE (mean) 0.4011
+seed 5  T1 degree 0.1399  T2 eff. diameter 0.2686  T3 hop plot 0.3822  T4 scree 1.0443  T5 network value 0.3616  T6 triangles 0.2167  SCORE (mean) 0.4022
+seed 6  T1 degree 0.1182  T2 eff. diameter 0.2732  T3 hop plot 0.3972  T4 scree 1.0403  T5 network value 0.3576  T6 triangles 0.1714  SCORE (mean) 0.3930
+seed 7  T1 degree 0.1251  T2 eff. diameter 0.2739  T3 hop plot 0.3996  T4 scree 1.0417  T5 network value 0.3419  T6 triangles 0.1931  SCORE (mean) 0.3959
+seed 8  T1 degree 0.1300  T2 eff. diameter 0.2728  T3 hop plot 0.3958  T4 scree 1.0404  T5 network value 0.3547  T6 triangles 0.1941  SCORE (mean) 0.3980
+seed 9  T1 degree 0.1291  T2 eff. diameter 0.2730  T3 hop plot 0.3967  T4 scree 1.0441  T5 network value 0.3714  T6 triangles 0.1892  SCORE (mean) 0.4006

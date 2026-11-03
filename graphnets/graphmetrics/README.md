@@ -65,65 +65,46 @@ parent gets the colour-respecting null, as the paper's fine parents do.
 
 ## Rich club: which script gives the published numbers
 
-> **In one line:** the supplementary notes report **floored** counts from
-> `richclub_other_graphs.py`; the main article's 8,000-node quotient table reports
-> the audit's **unfloored** count (241). Know which one a number is before
-> comparing it.
+> **In one line:** since 2026-11-02 every rich-club count in the main article, the
+> supplementary material and `docs/repository_notes.tex` is the audit's own
+> `n_k_significant` (all tested thresholds, no minimum club size), printed with its
+> `longest_consecutive_run`. Before that the supplementary notes printed floored
+> counts from `richclub_other_graphs.py`.
 
-**The floor.** A degree threshold *k* is only counted if at least 20 nodes still
-have degree > *k*. Past that point the "rich club" is a handful of nodes — eleven
-at k=294 on the parent graph, two by k=302 — and the coefficient is not a
-meaningful test there. The paper states this rule in its own caption: *"Threshold
-counts are restricted to degree thresholds k for which at least 20 nodes have
-degree >k, with significance assessed at p<0.05."*
-
-Flooring can only remove thresholds, so the published counts are the smaller,
-more conservative ones — 294 where 330 was available, 288 where 295 was.
-
-**Which counts are floored** (checked against the 2026-10-06 Overleaf export):
-
-| where | graph | prints | source |
+| graph | significant thresholds | longest run | file |
 |---|---|---|---|
-| main article, 8k quotient audit table | 8,000-node quotient | "significant over 241 degree thresholds" | audit `n_k_significant`, **unfloored** (`../construction/bilateral/audits/audit_8k_quotient_100.json`; its run is 235) |
-| supplementary notes, local quotient table | local-repair quotient | 294 / run 177 | `richclub_other_graphs.py`, floored |
-| supplementary notes, local quotient table | Budapest | 212 / run 212 | `richclub_other_graphs.py`, floored |
+| 8,000-node quotient | 241 | 235 | `../construction/bilateral/audits/audit_8k_quotient_100.json` |
+| Budapest | 292 | 212 | `../construction/bilateral/reference/audit_budapest_1000.json` |
+| local-repair quotient | 330 | 177 | `../construction/local/audits/audit_local_quotient_100.json` |
+| final strict (degmatch) quotient | 285 | 285 | `../construction/finalgraph/audits/audit_degmatch_quotient_1000.json` |
+| original integrated parent | 295 | 290 | `../construction/finalgraph/audits/original_parent_audit_1000.json` |
 
-This README used to say that every rich-club count in the paper is floored. That
-was true of the earlier draft the table below was verified against; it is not
-true of the current main article's 8k row. Every rich-club *verdict* is
-unaffected, since the scored quantity is the run.
+The audit tests a threshold *k* when it occurs in the real graph and in every null
+curve; *k* is significant when rho > 1 and the permutation p < 0.05 over 1,000
+nulls. The scored criterion is a run of at least three consecutive integer *k*.
 
-The five sites verified against the earlier draft:
+**The floored counts, no longer quoted.** `richclub_other_graphs.py` also reports
+counts restricted to thresholds where at least 20 nodes still have degree > *k*
+(past that the club is a handful of nodes: eleven at k=294 on the parent graph,
+two by k=302). Earlier drafts printed those: 294 / run 177 for the local quotient,
+212 / 212 for Budapest, 272 / 272 for the final strict quotient, 288 / 288 for the
+parent. One figure, `richclub_rho_degmatch_vs_budapest.png`, still plots only the
+>= 20-node thresholds; its caption says so and quotes the audit's numbers.
 
-| graph | paper prints | unfloored | floored |
-|---|---|---|---|
-| local-repair quotient | 294 / run 177 | 330 / 177 | **294 / 177** |
-| Budapest | 212 / run 212 | 271 / 212 | **212 / 212** |
-| parent global | 288 / run 288 | 295 / 290 | **288 / 288** |
-| feeder (runtime) | 291 / run 289 | 297 / 289 | **291 / 289** |
-| post-swap quotient | 237 / run 199 | 279 / 199 | **237 / 199** |
-
-**The audit is still correct and still sufficient for the verdicts.** Its scored
-criterion is `longest_consecutive_run >= 3`, and the run is identical in both
-scripts (199, 288, 289, 177, 212, 248). So `connectome_audit_gold.py` reproduces
-all nine PASS/FAIL verdicts and every continuous metric on its own. Only the
-threshold **counts** need the standalone.
-
-Do not compare the audit's `n_k_significant` to a floored count in the paper —
-it is unfloored and will not match. (It is, however, exactly what the main
-article prints for the 8k quotient.) The two scripts also differ slightly even before flooring (289 vs
-279 on the post-swap quotient). They use the same significance test (rho > 1,
-permutation p < 0.05) but build their k-grids differently: the audit tests only
+Where both scripts were run, the audit's longest run equals the standalone's
+unfloored run (local quotient 177, Budapest 212, original parent 290). Their
+counts differ even before flooring (Budapest 292 against 271): the audit tests only
 thresholds present in the real graph AND in *every* null curve, while the
 standalone tests every threshold in the real graph with a `nanmean` over whatever
-nulls reach it. That difference has not been fully traced, and it affects no
-published number.
+nulls reach it.
 
 **An older audit scored rich club differently.** The criterion is
 `longest_consecutive_run >= 3` — a run of *consecutive* significant thresholds,
 per van den Heuvel & Sporns 2011. A pre-May-2026 version scored
 `n_k_significant > 0` (any single k). Results from it lack the
-`longest_consecutive_run` field entirely, which is how to spot them.
+`longest_consecutive_run` field entirely, which is how to spot them. The stored
+local-quotient audit lacked it; its run (177) was recomputed on 2026-11-02 with the
+audit's own null seeds and added, as its `provenance` field records.
 
 ## Off-diagonal complexity
 

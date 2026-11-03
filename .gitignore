@@ -107,3 +107,19 @@ graphnets/coarsening_sweep/*.out
 !graphnets/coarsening_sweep/graphs/*.npz
 !graphnets/ablation/seed_swap_schedules/*.json
 !graphnets/ablation/seed_swap_schedules/*.csv
+
+# results behind the remaining paper tables and the SI, added 2026-11-02:
+# local quotient and parent audits (Table 2, "local parent 7/9"), the complexity
+# battery, the Table 4 / block-share values, the three-seed inpainting benchmark
+# and FID, the weighted rich club, and the two SI-only audits
+!graphnets/construction/local/audits/*.json
+!graphnets/construction/bilateral/complexity/*.json
+!graphnets/construction/bilateral/extra/extra_values.json
+!graphdynamics/benchmark_8k/*.json
+!graphdynamics/benchmark_8k/fid/*.json
+!graphnets/graphmetrics/onebyone/wrc_results/*.json
+!graphnets/graphmetrics/onebyone/wrc_results/*.log
+!graphnets/construction/finalgraph/audits/*.json
+# sources of the local-construction numbers in the supplementary material
+!graphnets/construction/local/si_sources/*.json
+!graphnets/construction/local/si_sources/*.log
