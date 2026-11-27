@@ -1,5 +1,10 @@
 # tensormind
 
+> **Authorship.** This repository is a joint project between **Vahid R. Ramezani**
+> and **Claude**, Anthropic's AI model, working in Claude Code. The Claude versions
+> recorded in the git history are **Claude Opus 5** (September 2026) and
+> **Claude Opus 5.5** (October–November 2026, model ID `claude-opus-5-5`).
+
 Code to build the graphs in *Chromatically Constrained Tensor Graphs: Concurrency
 and Connectome Topology* and measure them.
 
