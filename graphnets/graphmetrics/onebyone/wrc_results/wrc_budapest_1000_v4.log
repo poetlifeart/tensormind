@@ -1,0 +1,27 @@
+budapest: 1015 nodes, 70654 edges, max degree 466, weights ['fibre_count_mean'], 1000 nulls (audit)
+  50/1000 nulls  37s
+  100/1000 nulls  69s
+  150/1000 nulls  100s
+  200/1000 nulls  134s
+  250/1000 nulls  164s
+  300/1000 nulls  197s
+  350/1000 nulls  227s
+  400/1000 nulls  261s
+  450/1000 nulls  283s
+  500/1000 nulls  316s
+  550/1000 nulls  348s
+  600/1000 nulls  378s
+  650/1000 nulls  410s
+  700/1000 nulls  443s
+  750/1000 nulls  475s
+  800/1000 nulls  508s
+  850/1000 nulls  540s
+  900/1000 nulls  571s
+  950/1000 nulls  604s
+  1000/1000 nulls  630s
+  first rewiring disconnected for 0 seeds; 0 kept nulls disconnected
+fibre_count_mean FDR-significant 442/457  regime k 7..448, nodes 1014 -> 3, 273 node sets, 0 non-significant inside, rho max 18.093 at k 404
+                 valid_regime (all k between lowest and highest significant k significant); rho max over all k 18.093 at k 404; p resolution 0.000999, 419 k there, BH needs 10
+binary           FDR-significant 266/457  regime k 16..226, nodes 1010 -> 116, 199 node sets, 0 non-significant inside, rho max 1.078 at k 187
+                 valid_regime (cut into 2 ranges; one is >= 1.5x every other); rho max over all k 1.255 at k 351; p resolution 0.000999, 207 k there, BH needs 10
+Wrote wrc_results/wrc_budapest_1000_v4.json

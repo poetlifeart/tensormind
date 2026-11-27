@@ -19,7 +19,11 @@ Weights (--weights runs a subset; binary phi is always added)
             axons            = the repo's axon law (bundles.py), f(W) = round(W^0.05 (1 + (W-1)/11)^0.95),
                                min 1, applied to each colour-pair bundle and summed per quotient edge;
                                equal to bundles.load_bundles() + n_axons summed per supernode pair
-  budapest  fibre_count_mean = bud_w.npy row 0, in budapest_connectome.gml edge order
+  budapest  fibre_count_mean = bud_w.npy row 0.  Its columns follow the edges sorted by the
+                               (min, max) GML node *label* (label + 1 = Budapest region number),
+                               not the GML file order; load() re-pairs them (budapest_weights)
+                               and stops if the fibre lengths of row 3 look scrambled
+                               (check_fibre_lengths).
 
 Coefficient (Opsahl et al. 2008; BCT rich_club_wu)
   phi_w(k) = W_{>k} / (sum of the E_{>k} largest weights in the whole graph),
@@ -91,6 +95,60 @@ def axon_weights(d, E, n):
     return ax
 
 
+MAX_TRIANGLE_VIOLATION = 0.25   # correct pairing 0.176; GML file order 0.404, id order 0.416
+
+
+def budapest_weights(t, E, W):
+    """Pair the columns of bud_w.npy with the GML edges E (GML file order, node ids).
+    bud_w.npy is in braingraph's order: its columns are the edges sorted by
+    (min label, max label) of their GML node labels, not the GML file order, and
+    label differs from id for 994 of the 1,015 nodes.  Returns w with w[:, e] the
+    weights of GML edge e."""
+    nodes = re.findall(r'node \[\s*id (\d+)\s*label "(\d+)"', t)
+    ids = np.array([int(i) for i, _ in nodes], dtype=np.int64)
+    assert (np.sort(ids) == np.arange(len(ids))).all()
+    lab = np.empty(len(ids), dtype=np.int64)
+    lab[ids] = [int(l) for _, l in nodes]
+    a, b = lab[E[:, 0]], lab[E[:, 1]]
+    cols = np.lexsort((np.maximum(a, b), np.minimum(a, b)))   # GML edge of the j-th column
+    w = np.empty_like(W)
+    w[:, cols] = W
+    return w
+
+
+def triangle_violation_rate(E, length, n, n_tri=100_000, seed=0):
+    """Fraction of sampled triangles (a random edge, then a random common
+    neighbour) in which one edge is longer than the other two together.
+    Real tract lengths rarely do this; lengths on the wrong edges do it often."""
+    rng = np.random.default_rng(seed)
+    eid = {(min(u, v), max(u, v)): j for j, (u, v) in enumerate(E.tolist())}
+    nbr = [[] for _ in range(n)]
+    for u, v in E.tolist():
+        nbr[u].append(v); nbr[v].append(u)
+    nbr = [np.array(x) for x in nbr]
+    tri = []
+    while len(tri) < n_tri:
+        j = int(rng.integers(len(E))); u, v = (int(x) for x in E[j])
+        common = np.intersect1d(nbr[u], nbr[v], assume_unique=True)
+        if len(common):
+            c = int(common[rng.integers(len(common))])
+            tri.append((j, eid[(min(u, c), max(u, c))], eid[(min(v, c), max(v, c))]))
+    L = length[np.array(tri)]
+    return float((2 * L.max(1) > L.sum(1)).mean())
+
+
+def check_fibre_lengths(E, length, n):
+    """Stop if the fibre lengths are not on their own edges."""
+    r = triangle_violation_rate(E, length, n)
+    if r > MAX_TRIANGLE_VIOLATION:
+        raise RuntimeError(
+            f'Budapest weights look paired with the wrong edges: {r:.1%} of sampled '
+            f'triangles break the triangle inequality in fibre length (limit '
+            f'{MAX_TRIANGLE_VIOLATION:.0%}; correct pairing gives about 18%, a '
+            f'scrambled order about 40%).  See budapest_weights().')
+    return r
+
+
 def load(graph, root):
     if graph == 'quotient':
         g = os.path.join(root, 'construction', 'bilateral', 'graphs')
@@ -107,9 +165,11 @@ def load(graph, root):
         with open(os.path.join(root, 'Budapest', 'budapest_connectome.gml')) as fh:
             t = fh.read()
         E = np.array(re.findall(r'source (\d+)\s+target (\d+)', t), dtype=np.int64)
-        w = np.load(os.path.join(root, 'construction', 'bilateral', 'reference', 'bud_w.npy'))[0]
-        assert len(E) == len(w) == 70654
-        return E, 1015, {'fibre_count_mean': w.astype(float)}
+        W = np.load(os.path.join(root, 'construction', 'bilateral', 'reference', 'bud_w.npy'))
+        assert len(E) == W.shape[1] == 70654
+        w = budapest_weights(t, E, W)
+        check_fibre_lengths(E, w[3], 1015)
+        return E, 1015, {'fibre_count_mean': w[0].astype(float)}
     raise ValueError(graph)
 
 
@@ -261,7 +321,7 @@ def report(name, res):
 
 # ── self-test ────────────────────────────────────────────────────────────────
 
-def _self_test():
+def _self_test(root):
     import networkx as nx
     gold_rich_club_fdr._self_test()                    # BH, regime rule, p resolution
     n = 80
@@ -310,6 +370,35 @@ def _self_test():
     m13 = np.zeros((1, 7), int); m13[0, 0] = 1
     d.update(mask_12=m12, mask_13=m13, mask_23=np.zeros((1, 2), int))
     assert axon_weights(d, np.array([[0, 1], [0, 2]]), 3).tolist() == [3.0, 1.0]
+    # Budapest re-pairing on a toy GML whose labels differ from its ids: the
+    # columns are in (min label, max label) order, and each GML edge must get
+    # the weight of its own label pair.
+    lab = [2, 0, 3, 1]
+    t = ''.join(f'node [\n id {i}\n label "{l}"\n ]\n' for i, l in enumerate(lab))
+    Et = np.array([[0, 1], [1, 2], [2, 3], [0, 3], [1, 3]], dtype=np.int64)
+    pair = lambda u, v: (min(lab[u], lab[v]), max(lab[u], lab[v]))
+    cols_in_label_order = sorted(range(len(Et)), key=lambda e: pair(*Et[e]))
+    Wt = np.array([[10.0 * pair(*Et[e])[0] + pair(*Et[e])[1] for e in cols_in_label_order]])
+    got = budapest_weights(t, Et, Wt)[0]
+    assert got.tolist() == [10.0 * pair(*e)[0] + pair(*e)[1] for e in Et], got
+    # The length guard on the real Budapest files: it passes the label pairing
+    # and stops both wrong pairings (GML file order, which the old load() used,
+    # and order by node id).
+    with open(os.path.join(root, 'Budapest', 'budapest_connectome.gml')) as fh:
+        t = fh.read()
+    E = np.array(re.findall(r'source (\d+)\s+target (\d+)', t), dtype=np.int64)
+    W = np.load(os.path.join(root, 'construction', 'bilateral', 'reference', 'bud_w.npy'))
+    r_ok = check_fibre_lengths(E, budapest_weights(t, E, W)[3], 1015)
+    by_id = np.lexsort((np.maximum(E[:, 0], E[:, 1]), np.minimum(E[:, 0], E[:, 1])))
+    W_id = np.empty_like(W); W_id[:, by_id] = W
+    for name, Wbad in (('GML file order', W), ('node-id order', W_id)):
+        try:
+            check_fibre_lengths(E, Wbad[3], 1015)
+        except RuntimeError:
+            continue
+        raise AssertionError(f'length guard did not stop the {name} pairing')
+    print(f'Budapest pairing: label order passes ({r_ok:.1%} triangle violations); '
+          f'file order and id order are stopped.')
     print('Weighted rich-club self-tests passed.')
 
 
@@ -333,7 +422,7 @@ def main():
     a = ap.parse_args()
 
     if a.self_test:
-        _self_test()
+        _self_test(a.root)
         return
     if not a.graph:
         ap.error('--graph is required unless --self-test is used')

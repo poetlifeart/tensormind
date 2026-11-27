@@ -155,7 +155,7 @@ lattice. It shares 50.3% of its edges with the original parent.
 
 | file | what |
 |---|---|
-| `bud_w.npy` | (4 × 70,654) Budapest edge attributes in `budapest_connectome.gml` edge order. **Row 0 is `fiber_count_mean` — the bundle target.** Rows 1–3 are `occurences`, `electrical_connectivity_median`, `fiber_length_mean`. Verified against the Netzschleuder source to 0 / 3e-18 / 1e-14. |
+| `bud_w.npy` | (4 × 70,654) Budapest edge attributes, one column per edge, in braingraph's order: the edges sorted by (min, max) GML node **label**, not the `budapest_connectome.gml` file order (label + 1 is the Budapest region number; it differs from the GML id for 994 of 1,015 nodes). Code that pairs weights with edges must re-pair the columns, as `graphmetrics/onebyone/gold_rich_club_weighted.py` `budapest_weights()` does; uses of the value distribution alone (the bundle target here) are unaffected. **Row 0 is `fiber_count_mean` — the bundle target.** Rows 1–3 are `occurences`, `electrical_connectivity_median`, `fiber_length_mean`. Verified against the Netzschleuder source to 0 / 3e-18 / 1e-14. |
 | `v146_weights.pkl` | `witness` (143,679 pair → weight), `v14` (the 70,538 displayed pairs), `v146`, `removed` (the 6,500 swapped). Produced by the tiered selection in `../global/quotient/save_v146_npz.py`. |
 
 **Do not use row 1 of `bud_w.npy`.** `occurences` is the number of subjects

@@ -383,7 +383,12 @@ files first.
     - `axons`: the axon law of `bundles.py`, f(W) = round(W^0.05 (1 + (W−1)/11)^0.95),
       minimum 1. It is applied to each colour-pair bundle and summed per quotient edge.
     - `size_normalized`: raw / (|A||B|).
-  - Budapest has one, `fibre_count_mean` (`bud_w.npy` row 0).
+  - Budapest has one, `fibre_count_mean` (`bud_w.npy` row 0). The columns of
+    `bud_w.npy` are in label-sorted edge order, not GML file order; `load()`
+    re-pairs them and stops if the fibre lengths look scrambled (more than 25% of
+    sampled triangles break the triangle inequality; the correct pairing gives
+    17.6%). Results made before this fix (`wrc_budapest_1000_v2/v3`) had the
+    weights on the wrong edges; see `wrc_results/SUPERSEDED_wrc_budapest_v2_v3.txt`.
   - Binary φ is always added.
 - **Coefficient.** φw(k) = W>k / (sum of the E>k largest weights in the whole
   graph). When every edge is in the club, φw is 1 exactly.

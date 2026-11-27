@@ -1,0 +1,25 @@
+SUPERSEDED: weighted Budapest results in wrc_budapest_1000_v2.json and wrc_budapest_1000_v3.json
+Marked 2026-11-26. The files are kept unchanged as a record.
+
+WHAT WAS WRONG
+  bud_w.npy is in braingraph's order: its columns are the edges sorted by (min, max) GML node label.
+  The old load() read them in budapest_connectome.gml file order, so every Budapest weight sat on the
+  wrong edge, which amounts to a random pairing.
+  Evidence, using braingraph's own consensus_all_1015.csv as an independent source:
+    - occurrences (row 1) against the CSV's edge confidence: Spearman 0.925 in label order,
+      0.026 in file order;
+    - fibre lengths breaking the triangle inequality: 17.6% in label order, 40.4% in file order.
+
+WHAT IS STILL VALID
+  The 'binary' block of both files is unaffected. The v4 rerun reproduces it exactly: 266/457, k 16-226.
+
+WHAT REPLACES THE 'fibre_count_mean' BLOCK
+  wrc_budapest_1000_v4.json, made by the fixed load(). Same seeds, same nulls.
+                                         v2 / v3 (wrong)      v4 (corrected)
+    FDR-significant thresholds           170 / 457            442 / 457
+    significant range                    k 74-243             k 7-448
+    rho at the 150-node club (k 214)     1.064                1.553
+  From the same corrected pairing (wrc_compare.py, section 5):
+    heaviest 1% of edges hub-to-hub      3.96%                19.1%  (5.2x the overall 3.67%)
+
+  v2 is not in this folder. It is in ~/Downloads/rich_club_raw_axons_and_betweenness_for_paper/rich_club/.

@@ -98,8 +98,16 @@ colouring forbids it. `stats.py:load_masks()` shows the reconstruction.
 
 `reference/bud_w.npy` has shape `(4, 70654)`. Row 0 is the mean fibre count per
 connection — the channel used everywhere in the paper (mean 2.033, max 154.9).
-Rows 1–3 are fibre count, fibre density and mean fibre length. Use row 0 unless
-you have a reason not to.
+Rows 1–3 are `occurences` (the number of subjects carrying the edge, max 418 of
+477, not a fibre count), `electrical_connectivity_median` and `fiber_length_mean`.
+Use row 0 unless you have a reason not to.
+
+The columns are not in `budapest_connectome.gml` edge order. They follow the edges
+sorted by (min, max) GML node label (label + 1 is the Budapest region number, and
+differs from the GML id for 994 of 1,015 nodes). Histograms, means and other
+distribution statistics do not depend on this; anything that pairs a weight with
+its edge does, and must re-pair the columns as
+`graphmetrics/onebyone/gold_rich_club_weighted.py` `budapest_weights()` does.
 
 ---
 
